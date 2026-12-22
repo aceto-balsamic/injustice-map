@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Injustice map</title>
+<meta name="claude:search" content="An interactive world globe showing, in four colors, places where women can't vote, are kept from voting, have less say than men, or where nobody votes. Spin it, zoom in, and switch each color on or off, and tap a place to read what the rule is and where the facts come from. One centered globe, a search box, a checklist bottom left and a light and dark button. Also: women's suffrage map, voting rights globe.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#15181d;--soft:#4c5563;--card:#fff;--sea:#bcd3e0;--land:#f7f5ef;--line:#98a5ae;--name:#46525c;--hot:#d9102a;--barred:#d9102a;--blocked:#f07800;--less:#f2c200;--nobody:#7a55c7;--edge:#2b1a1a;--link:#a50c20;--shade:.26}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d11;--ink:#fff;--soft:#b9c1cd;--card:#1b2029;--sea:#1c2836;--land:#5b6675;--line:#2b3542;--name:#eef1f5;--hot:#ff2f45;--barred:#ff2f45;--blocked:#ff8f1f;--less:#ffd633;--nobody:#a98bf0;--edge:#fff;--link:#ff9aa5;--shade:.6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow:hidden;position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header{z-index:2;position:absolute;inset:0 0 auto;padding:20px 68px 14px;text-align:center;pointer-events:none;background:linear-gradient(var(--bg) 55%,transparent)}
+h1{font:400 clamp(23px,2.6vw,32px)/1.1 "League Gothic",Impact,sans-serif;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#foot{position:absolute;inset:auto 0 0;padding:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}
+#foot>*{pointer-events:none}#filter,#card,.round{pointer-events:auto}
+#side{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex:none}
+.round{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);flex:none}
+#filter{width:auto;max-width:210px;font-size:15px;background:var(--card);border-radius:16px;box-shadow:0 4px 20px rgb(0 0 0/.2);overflow:hidden}
+#fold{width:100%;min-height:40px;padding:0 14px;background:none;display:flex;align-items:center;justify-content:space-between;font-weight:600}
+#dots{display:none;gap:5px;margin:0 10px 0 auto}#dots i{width:14px;height:14px;border-radius:4px;border:2px solid var(--c)}#dots i.on{background:var(--c)}#dots i{flex:none}#fold[aria-expanded=false] #dots{display:flex;margin:0}#fold[aria-expanded=false]{min-height:48px}#fold[aria-expanded=false] span:first-child{display:none}#fold[aria-expanded=false]{gap:14px}#filter:has(#fold[aria-expanded=false]){width:auto}#fold svg{transition:transform .2s}#fold[aria-expanded=false] svg{transform:rotate(180deg)}
+#rows{padding:0 6px 8px}#rows[hidden]{display:none}
+#rows label{display:flex;gap:9px;padding:0 8px;border-radius:8px;cursor:pointer;min-height:30px;align-items:center}@media(pointer:coarse){#rows label{min-height:44px}}
+#rows label:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+#rows input{appearance:none;flex:none;width:18px;height:18px;margin:0;border:2px solid var(--c);border-radius:6px;display:grid;place-items:center;cursor:pointer}
+#rows input:checked{background:var(--c)}
+#rows input:checked::after{content:"";width:5px;height:9px;margin-top:-2px;border:solid var(--k);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+
+#card .tag{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--c);color:var(--k);margin:8px 0 0}
+#card{width:100%;max-height:58vh;overflow-y:auto;background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:0 6px 28px rgb(0 0 0/.28);position:relative}
+#card[hidden]{display:none}
+#card h2{font:400 34px/1.05 "League Gothic",Impact,sans-serif;margin:0;padding-right:44px}
+#card small{font-size:14px;color:var(--soft)}
+#card p{margin:10px 0}
+#card .claim{font-size:20px;line-height:1.35;font-weight:600;margin:12px 0}
+#copy{min-height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--card);font-weight:600}
+.but{background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:12px;padding:12px 14px;margin:14px 0}.but p{margin:4px 0 0!important}
+.say{display:block;font-size:14px;color:var(--soft);margin-top:6px}.nolaw{font-size:15px}#card h3{font:400 26px/1.1 "League Gothic",Impact,sans-serif;margin:18px 0 4px}
+#card .src{display:block;padding:10px 0;color:var(--ink);text-decoration:none;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.src strong{display:block;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:3px}.src span{display:block;font-size:15px}
+.src em{display:block;font-style:normal;font-size:13px;color:var(--soft)}
+.src i{font-style:normal;font-size:13px;font-weight:600;color:var(--soft)}
+#find{position:absolute;z-index:3;top:12px;right:16px;width:44px;height:44px}
+#find.on{width:min(280px,calc(100vw - 32px))}
+#find .round{position:absolute;right:0;top:0;width:44px;height:44px}
+#q{display:none;font:inherit;width:100%;height:44px;border-radius:99px;border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:0 50px 0 16px}
+#q::-webkit-search-cancel-button{display:none}#find.on #q{display:block}
+#hits{position:absolute;inset:50px 0 auto;background:var(--card);border-radius:16px;box-shadow:0 6px 28px rgb(0 0 0/.3);overflow:hidden;z-index:3}
+#hits:empty{display:none}
+#hits button{display:flex;width:100%;min-height:48px;align-items:center;gap:10px;padding:8px 16px;background:none;text-align:left}
+#hits button:hover,#hits button:focus-visible{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+#hits button::before{content:"";flex:none;width:14px;height:14px;border-radius:4px;background:var(--c,transparent);border:2px solid var(--c,var(--soft))}
+#hits small{margin-left:auto;color:var(--soft);font-size:13px;text-align:right}#hits p{margin:0;padding:12px 16px;font-size:15px}
+#note{font-size:13px;line-height:1.35;color:var(--soft);margin:4px 8px 4px}
+#close{position:absolute;top:8px;right:8px;width:44px;height:44px;background:none}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);pointer-events:none}
+#list{position:absolute;top:8px;left:8px;display:flex;gap:8px}
+#list button{position:absolute;opacity:0;pointer-events:none;white-space:nowrap;padding:12px;background:var(--ink);color:var(--bg)}
+#list button:focus-visible{opacity:1}
+@media(max-width:799px){.open #filter,.open header,.open #find{display:none}.open #side{width:100%;flex-direction:column-reverse}}
+@media(min-width:800px){#foot{padding:24px}#card{width:400px;max-height:calc(100vh - 180px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="globe" aria-label="World globe. Drag to spin, pinch or scroll to zoom."></canvas>
+<header><h1 id="title">Where women don't have a full vote</h1></header>
+<div id="find"><input id="q" type="search" placeholder="Search a place" aria-label="Search a country or place" autocomplete="off"><button id="open" class="round" aria-label="Search" aria-expanded="false"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></button><div id="hits"></div></div>
+<div id="msg">Loading the globe…</div>
+<nav id="list" aria-label="Places"></nav>
+<div id="foot"><section id="filter" aria-label="What the map shows"><button id="fold" aria-label="Show on the map" aria-expanded="true" aria-controls="rows"><span>Show on the map</span><span id="dots"></span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.500l5 5 5-5"/></svg></button><div id="rows"></div></section><div id="side"><section id="card" aria-live="polite" hidden></section><button id="mode" class="round"></button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>{
+// ---- Data. A bucket is a color, a name and a one-line rule. A place names its bucket.
+// src rows: [type, title, date, what it proves, link]. Types are law, watch (independent watchdog) and news.
+// Whole countries use "country" (the border comes from the map data); anything else brings its own "shape".
+const BUCKETS=[
+ {id:'barred',name:"Women can't vote",say:'Some men can. Women are shut out by rule.',title:"Where women can't vote"},
+ {id:'blocked',name:'Blocked in practice',say:'The law lets women vote, but they are stopped.',title:'Where women are kept from voting'},
+ {id:'less',name:'Men get more say',say:'Women vote, but the rules favor men.',title:'Where men get more say'},
+ {id:'nobody',name:'Nobody votes',say:'No national elections, for women or men.',title:'Where nobody votes'}];
+const places=[
+ {id:'vatican',b:'barred',name:'Vatican City',kind:'City-state',at:[12.4520,41.9037],near:['Rome',[12.4600,41.8985]],shape:{"type":"Polygon","coordinates":[[[12.4555,41.90746],[12.45576,41.90628],[12.45771,41.90583],[12.45764,41.90325],[12.45768,41.90324],[12.45772,41.90323],[12.45774,41.90322],[12.45777,41.90321],[12.4578,41.9032],[12.45784,41.90318],[12.45788,41.90316],[12.45792,41.90314],[12.45796,41.90311],[12.458,41.90308],[12.45802,41.90306],[12.45804,41.90304],[12.45806,41.90302],[12.45807,41.903],[12.45809,41.90299],[12.45811,41.90298],[12.45813,41.90296],[12.45814,41.90294],[12.45816,41.90293],[12.45817,41.90291],[12.45819,41.90289],[12.4582,41.90287],[12.45822,41.90285],[12.45824,41.90283],[12.45825,41.90282],[12.45826,41.9028],[12.45828,41.90278],[12.45829,41.90276],[12.45831,41.90274],[12.45833,41.90271],[12.45836,41.90267],[12.45838,41.90263],[12.45841,41.90258],[12.45844,41.90252],[12.45846,41.90246],[12.45847,41.90239],[12.45849,41.9023],[12.4585,41.90224],[12.45851,41.90205],[12.4585,41.90198],[12.45849,41.90189],[12.45848,41.90179],[12.45845,41.9017],[12.45843,41.90165],[12.45842,41.90162],[12.4584,41.90159],[12.45838,41.90157],[12.45835,41.90154],[12.45833,41.90151],[12.45831,41.90148],[12.45828,41.90145],[12.45825,41.90142],[12.45823,41.9014],[12.4582,41.90137],[12.45817,41.90134],[12.45813,41.90132],[12.45809,41.90129],[12.45807,41.90126],[12.45803,41.90124],[12.458,41.90122],[12.45796,41.9012],[12.45792,41.90118],[12.45788,41.90116],[12.45783,41.90114],[12.45779,41.90112],[12.45775,41.90111],[12.4577,41.90109],[12.45764,41.90108],[12.45762,41.90107],[12.45723,41.90103],[12.4572,41.90103],[12.45717,41.90104],[12.45713,41.90104],[12.45709,41.90104],[12.45705,41.90105],[12.45701,41.90106],[12.45698,41.90106],[12.45695,41.90107],[12.45692,41.90108],[12.45689,41.90109],[12.45687,41.90109],[12.45684,41.9011],[12.45682,41.90111],[12.4568,41.90112],[12.45678,41.90113],[12.45676,41.90114],[12.45674,41.90114],[12.45672,41.90115],[12.45671,41.90116],[12.45669,41.90118],[12.45668,41.90119],[12.45666,41.9012],[12.45665,41.90121],[12.45664,41.90122],[12.45662,41.90123],[12.45661,41.90124],[12.4566,41.90125],[12.45658,41.90126],[12.45657,41.90127],[12.45656,41.90128],[12.45655,41.90129],[12.45653,41.9013],[12.45652,41.90132],[12.4565,41.90133],[12.45649,41.90134],[12.45647,41.90135],[12.45477,41.90097],[12.45426,41.90093],[12.45403,41.90068],[12.45418,41.90067],[12.45408,41.90039],[12.45397,41.90026],[12.45249,41.90045],[12.45244,41.90034],[12.4516,41.90037],[12.45069,41.90052],[12.45071,41.90073],[12.44871,41.90092],[12.44869,41.90078],[12.44798,41.90068],[12.44779,41.90081],[12.44796,41.90096],[12.44673,41.9017],[12.44656,41.90155],[12.44574,41.90186],[12.44655,41.90226],[12.44683,41.90211],[12.44774,41.9029],[12.4476,41.90303],[12.44777,41.90332],[12.44824,41.90358],[12.4485,41.90347],[12.44889,41.90455],[12.44867,41.90461],[12.44873,41.90495],[12.4491,41.90508],[12.4493,41.90491],[12.45039,41.90575],[12.45021,41.90584],[12.45041,41.90645],[12.45129,41.90654],[12.45134,41.90634],[12.45189,41.90642],[12.45189,41.90647],[12.45247,41.90664],[12.45314,41.90672],[12.45316,41.90667],[12.45385,41.90685],[12.45379,41.90703],[12.4555,41.90746]]]},
+  aka:"Holy See Catholic Church pope Rome",
+  claim:"Only cardinals can elect the pope, who rules the state. Only men can become cardinals.",
+  more:"The election law limits the vote to cardinals. Church law says only a baptized man can be ordained, and cardinals are ordained men.",
+  but:"Most men can't vote there either.",
+  ans:"True. But every person who can vote is a man, and under church law no woman can qualify.",
+  src:[["law", "Universi Dominici Gregis, the papal election law", "1996, revised 2013", "Only cardinals make up the body that elects the pope.", "https://vatican.va/content/john-paul-ii/en/apost_constitutions/documents/hf_jp-ii_apc_22021996_universi-dominici-gregis.html"],
+   ["law", "Catechism of the Catholic Church, 1577", "Quotes canon 1024", "Only a baptized man can be ordained.", "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_three/article_6/vi_who_can_receive_this_sacrament.html"],
+   ["news", "PBS News: how a pope is elected", "2025", "Only cardinals under 80 can vote.", "https://www.pbs.org/newshour/world/how-does-the-conclave-pick-a-new-pope-8-things-to-know"]]},
+ {id:'athos',b:'barred',name:'Mount Athos',kind:'Self-governing region, Greece',at:[24.21,40.255],shape:{type:"Polygon",coordinates:[[[24.054,40.393],[24.064,40.381],[24.086,40.366],[24.108,40.358],[24.129,40.366],[24.14,40.361],[24.169,40.352],[24.18,40.351],[24.187,40.347],[24.198,40.324],[24.205,40.317],[24.234,40.317],[24.266,40.288],[24.32,40.228],[24.385,40.179],[24.392,40.153],[24.36,40.133],[24.32,40.125],[24.298,40.128],[24.291,40.143],[24.288,40.16],[24.273,40.17],[24.255,40.179],[24.237,40.187],[24.212,40.217],[24.194,40.249],[24.169,40.275],[24.129,40.29],[24.046,40.302],[24.018,40.31],[24.054,40.393]]]},
+  aka:"Greece Greek Agion Oros Holy Mountain monks",
+  claim:"This region governs itself through 20 monasteries. Women can't take part, or even set foot there.",
+  more:"Greece's constitution makes Mount Athos self-governed, run by representatives of its monasteries. Its charter bans women from entering, and a 1953 law added a prison sentence of two months to a year. The land border shown is approximate.",
+  but:"It's a monastery, not a country.",
+  ans:"It's both a religious community and a self-governed part of Greece, written into the constitution. Women do vote in Greece's own elections.",
+  src:[["law", "Constitution of Greece, Article 105", "Greek government", "Mount Athos is self-governed by its 20 monasteries.", "https://religiousaffairs.minedu.gov.gr/en/the-general-secretariat-for-religious-affairs/regulatory-framework/the-constitution-of-greece"],
+   ["law", "Charter of Mount Athos, Article 186, explained", "Athos Guide, not an official site", "The ban on women, and the prison penalty.", "https://athos.guide/en/athos-charter/prohibition-for-women-to-enter-athos"],
+   ["news", "AP via Fox News: things to know about Mount Athos", "2016", "The ban has survived court challenges.", "https://www.foxnews.com/world/things-to-know-about-mount-athos-1500-monks-no-women"]]},
+ {id:'dhurnal',b:'blocked',name:'Dhurnal',label:'Chakwal district',kind:'Village in Chakwal district, Pakistan',at:[72.6,32.85],shape:{type:"Polygon",coordinates:[[[71.8408,32.5161],[71.8438,32.526],[71.8461,32.5748],[71.8391,32.5952],[71.8218,32.6079],[71.8149,32.6235],[71.8172,32.6507],[71.816,32.6907],[71.8206,32.7082],[71.8276,32.7228],[71.8738,32.7539],[71.8854,32.7558],[71.8993,32.7694],[71.9039,32.784],[71.897,32.7996],[71.8819,32.8093],[71.8657,32.8171],[71.8576,32.8287],[71.8553,32.8414],[71.8472,32.8491],[71.831,32.855],[71.8264,32.8608],[71.8253,32.8841],[71.8264,32.9074],[71.8195,32.9268],[71.794,32.9462],[71.7906,32.9734],[71.7818,32.974],[71.8011,32.9997],[71.8307,33.0022],[71.8433,33.0053],[71.8521,33.0196],[71.8647,33.0251],[71.8788,33.0282],[71.8847,33.045],[71.8995,33.0493],[71.9387,33.0549],[71.9498,33.0599],[71.9646,33.071],[71.989,33.0735],[72.0157,33.0741],[72.0379,33.0704],[72.049,33.0642],[72.0645,33.0512],[72.0845,33.0506],[72.1097,33.0704],[72.1267,33.0797],[72.143,33.0983],[72.1541,33.0989],[72.1689,33.0934],[72.1881,33.0785],[72.2081,33.0754],[72.2547,33.0748],[72.3295,33.0772],[72.3554,33.076],[72.3753,33.0803],[72.3864,33.0921],[72.402,33.0983],[72.4212,33.0983],[72.4301,33.1175],[72.4486,33.1188],[72.4508,33.133],[72.4575,33.1436],[72.473,33.1479],[72.4797,33.1591],[72.4878,33.1677],[72.5026,33.1789],[72.5204,33.1801],[72.5367,33.1783],[72.5567,33.1733],[72.5811,33.1715],[72.582,33.1723],[72.5981,33.1671],[72.6151,33.1671],[72.627,33.1535],[72.6499,33.1454],[72.658,33.1299],[72.6706,33.1219],[72.6928,33.1231],[72.7572,33.1219],[72.7691,33.1107],[72.7735,33.1039],[72.8349,33.1014],[72.8675,33.0965],[72.8778,33.081],[72.8801,33.0673],[72.8875,33.058],[72.903,33.0531],[72.9215,33.0524],[72.9518,33.0475],[72.9629,33.0407],[72.9689,33.0301],[73.0088,33.022],[73.0207,33.022],[73.034,33.0481],[73.0488,33.0518],[73.0673,33.0512],[73.0858,33.0469],[73.105,33.04],[73.1124,33.0295],[73.122,33.0264],[73.1206,33.0152],[73.1191,32.9978],[73.1235,32.9811],[73.1317,32.9687],[73.1346,32.937],[73.1346,32.9053],[73.1324,32.886],[73.1228,32.878],[73.1087,32.8705],[73.108,32.8481],[73.1036,32.8357],[73.0806,32.8201],[73.0784,32.8058],[73.0688,32.7996],[73.051,32.7965],[73.0466,32.7853],[73.0473,32.7754],[73.0592,32.7629],[73.0777,32.7592],[73.1095,32.7598],[73.1376,32.7579],[73.1546,32.7542],[73.1576,32.7405],[73.1665,32.7337],[73.1842,32.7287],[73.1916,32.7119],[73.1909,32.6938],[73.1857,32.6838],[73.1687,32.6814],[73.1317,32.6801],[73.1213,32.6776],[73.111,32.6695],[73.1043,32.662],[73.0754,32.6527],[73.071,32.6396],[73.0621,32.6346],[73.0444,32.6334],[73.037,32.6165],[73.0221,32.6103],[73.0096,32.6109],[72.9903,32.6159],[72.9859,32.6253],[72.9755,32.6309],[72.9578,32.6321],[72.9415,32.6271],[72.9333,32.6159],[72.9237,32.6097],[72.9097,32.6097],[72.8934,32.6066],[72.8838,32.5941],[72.8712,32.5879],[72.8512,32.586],[72.8053,32.5848],[72.701,32.5848],[72.6751,32.581],[72.6706,32.5754],[72.6677,32.5635],[72.6603,32.5567],[72.6514,32.5448],[72.641,32.538],[72.6233,32.5573],[72.6114,32.5586],[72.5838,32.5387],[72.5642,32.5368],[72.5422,32.5368],[72.5405,32.5371],[72.5174,32.5423],[72.5071,32.5561],[72.496,32.5629],[72.4871,32.5642],[72.4753,32.5704],[72.473,32.5872],[72.4753,32.5997],[72.4716,32.6097],[72.4634,32.6141],[72.4449,32.6346],[72.436,32.6359],[72.4049,32.6352],[72.3909,32.6303],[72.379,32.6109],[72.3731,32.6066],[72.3628,32.6053],[72.3531,32.5991],[72.3472,32.5885],[72.3354,32.586],[72.3154,32.5897],[72.3073,32.6016],[72.2969,32.6084],[72.2754,32.6184],[72.2688,32.6328],[72.2488,32.6415],[72.2488,32.6452],[72.2414,32.6571],[72.2325,32.6583],[72.1289,32.6595],[72.1008,32.6614],[72.0912,32.6658],[72.0778,32.677],[72.0645,32.6726],[72.0527,32.6608],[72.0445,32.6465],[72.0416,32.6228],[72.0386,32.6153],[72.0268,32.6091],[71.9987,32.6035],[71.989,32.5848],[71.9735,32.581],[71.9639,32.5729],[71.958,32.5617],[71.9409,32.5617],[71.9284,32.5548],[71.918,32.5436],[71.9054,32.5361],[71.9032,32.5286],[71.8928,32.5155],[71.8729,32.5118],[71.8536,32.5136],[71.8408,32.5161]]]},
+  aka:"Pakistan Pakistani Punjab Chakwal Talagang",
+  claim:"Women in this village have been kept from voting for about 50 years, though Pakistani law gives them the right.",
+  more:"Male elders enforce the ban. In 2024 women were shut out of the general election again. The map colors the whole district because we don't have the village's border. These reports are about Dhurnal only.",
+  but:"That's one village.",
+  ans:"The Human Rights Commission of Pakistan, an independent group, says it's not an isolated case. The problem is common enough that the law lets officials void a result when women make up under 10% of the votes.",
+  src:[["watch", "Human Rights Commission of Pakistan: State of Human Rights in 2024", "2025", "Women in Dhurnal were denied the vote for a fiftieth year.", "https://hrcp-web.org/hrcpweb/wp-content/uploads/2020/09/2025-State-of-Human-Rights-in-2024-REV.pdf"],
+   ["law", "Elections Act 2017, Section 9, reported by Dawn", "2017", "Officials can void a poll where women were stopped from voting.", "https://www.dawn.com/news/1371661"],
+   ["news", "AFP via Dawn: women in Dhurnal barred from voting", "February 2024", "Women there describe the ban in their own words.", "https://www.dawn.com/news/1811549"],
+   ["news", "France 24: the women forbidden from voting", "February 2024", "Video report from the town.", "https://www.france24.com/en/video/20240206-pakistan-elections-the-women-who-are-forbidden-from-voting"]]},
+ {id:'tonga',b:'less',name:'Tonga',kind:'Country',country:'Tonga',
+  aka:"Tongan Pacific nobles",
+  claim:"Nine of the 26 seats in parliament are chosen only by nobles, and noble titles go to men.",
+  more:"Women and men elect the other 17. If a woman is next in line for a noble title, the constitution passes it to the next male heir instead.",
+  but:"Women vote there. They've even been elected.",
+  ans:"They do, and they have, for the 17 people's seats. The nobles' nine seats are the ones they're shut out of, about a third of parliament.",
+  src:[["law", "Constitution of Tonga, clauses 60 and 111", "As amended to 2021, via UN Women", "Nobles elect nine seats, and titles pass to male heirs.", "https://constitutions.unwomen.org/en/countries/oceania/tonga"],
+   ["watch", "UN Women: women in Tongan politics", "March 2026", "The nobles' seats are restricted to men.", "https://asiapacific.unwomen.org/sites/default/files/2026-03/tonga_wave_makers_infographics_0326.pdf"],
+   ["watch", "Freedom House: Tonga", "2024", "Seats reserved for nobles are in effect reserved for men.", "https://www.freedomhouse.org/country/tonga/freedom-world/2024"],
+   ["news", "Devpolicy: Tonga's 2025 election", "2025", "How the 33 nobles chose their nine members.", "https://devpolicy.org/new-rules-for-nobles-tongas-2025-election-20252411/"]]},
+ {id:'samoa',b:'less',name:'Samoa',kind:'Country',country:'Samoa',
+  aka:"Samoan Pacific matai",
+  claim:"You need a chiefly title to run for parliament. In the 2021 census, 8.9% of residents who held one were women.",
+  more:"The title is called a matai. Freedom House reports that a sizeable minority of villages still don't let women hold one. Women have full voting rights, so this is about who can run.",
+  but:"Samoa reserves seats for women.",
+  ans:"It does: at least 10% of parliament. Even with that rule, women hold 5 of 51 seats after the 2025 election.",
+  src:[["law", "Electoral Act 2019, section 8", "2019", "Candidates must hold a registered matai title.", "https://paclii.org/ws/legis/consol_act_2020/ea2019103"],
+   ["watch", "Freedom House: Samoa", "2024", "Some villages still don't allow women to hold titles.", "https://www.freedomhouse.org/country/samoa/freedom-world/2024"],
+   ["watch", "International IDEA: gender quota data", "2025 election", "Women hold 5 of 51 seats.", "https://www.idea.int/data-tools/data/gender-quotas-database/country?country=193"],
+   ["news", "Cambridge study: women's leadership in Samoa", "Uses the 2021 census", "8.9% of residents with a title were women.", "https://www.cambridge.org/core/product/C5F344DE5C2FA22B475818D9D0DE37C8/core-reader"]]},
+ {id:'afghanistan',b:'nobody',name:'Afghanistan',kind:'Country',country:'Afghanistan',
+  aka:"Afghan Taliban Kabul",
+  claim:"The Taliban scrapped the election commissions in 2021. Nobody votes, and women are shut out of political decisions at every level.",
+  more:"Women held over a quarter of seats in parliament in 2020. UN Women now counts none in national or local decision-making. Girls are also shut out of secondary school.",
+  nolaw:"We haven't found a published Taliban law that bans voting. They shut down the bodies that ran elections instead.",
+  but:"Men can't vote there either.",
+  ans:"Right, that's why it's in the \"Nobody votes\" group. But men still hold all the power, and women have been deliberately excluded at every level.",
+  src:[["watch", "UN Women: ten facts on Afghanistan", "August 2025", "Women are excluded from all levels of political decision-making.", "https://www.unwomen.org/en/news-stories/press-release/2025/08/afghanistan-ten-facts-about-the-worlds-most-severe-womens-rights-crisis"],
+   ["watch", "UN News: women and girls in Afghanistan", "August 2026", "An estimated 2.4 million girls are out of secondary school.", "https://news.un.org/en/story/2026/08/1168123"],
+   ["news", "AP via PBS: election commissions dissolved", "December 2021", "The Taliban's own spokesman confirms it.", "https://www.pbs.org/newshour/world/taliban-run-government-dissolves-afghan-election-commissions"],
+   ["news", "Al Jazeera: \"No need\" for an election commission", "December 2021", "The Taliban's stated reason.", "https://www.aljazeera.com/news/2021/12/25/taliban-dissolves-afghanistan-election-commission"]]},
+ {id:'eritrea',b:'nobody',name:'Eritrea',kind:'Country',country:'Eritrea',
+  aka:"Eritrean Africa Asmara",
+  claim:"Eritrea has held no national elections since 1993. Nobody gets a vote, women or men.",
+  more:"The same president has ruled since independence. The 1997 constitution was never put into effect.",
+  nolaw:"We haven't found a law that bans voting. The 1997 constitution was never put into effect, and national elections haven't followed.",
+  but:"The government says it held elections in 1997.",
+  ans:"It does say that. The UN Human Rights Council still said in July 2026 that no national elections have been held since 1993.",
+  src:[["watch", "UN Human Rights Council resolution 62/2", "July 2026, copy hosted by UN Watch", "Voices concern over no national elections since 1993.", "https://unwatch.org/wp-content/uploads/A_HRC_RES_62_2_Eritrea.pdf"],
+   ["watch", "Human Rights Watch: World Report 2026", "2026", "No elections since independence, and an unelected president.", "https://www.hrw.org/world-report/2026/country-chapters/eritrea"],
+   ["watch", "Freedom House: Eritrea", "2026", "Rates the country 3 out of 100 for freedom.", "https://freedomhouse.org/country/eritrea"],
+   ["news", "Eritrean government's side, via allAfrica", "April 2026", "Its claim that voting took place in 1997.", "https://allafrica.com/stories/202604230553.html"]]},
+ {id:'brunei',b:'nobody',name:'Brunei',kind:'Country',country:'Brunei',
+  aka:"Bruneian Sultan Borneo Darussalam",
+  claim:"The sultan holds power and appoints the national council. Nobody votes for national office.",
+  more:"The constitution allows for some elected members, but no real steps have been taken to hold a vote.",
+  but:"Then it's not about women.",
+  ans:"Fair. Men and women are equally shut out of voting here, so it's in the \"Nobody votes\" group.",
+  src:[["law", "Constitution of Brunei, via International IDEA", "2011 edition", "Council members are appointed by the sultan.", "https://www.idea.int/node/88063"],
+   ["watch", "International IDEA: Brunei election rules", "Accessed 2021", "Elections are possible on paper, with no real steps taken.", "https://idea.int/node/104324"],
+   ["watch", "Freedom House: Brunei", "2026", "No elected representatives at the national level.", "https://freedomhouse.org/country/brunei/freedom-world/2026"]]},
+ {id:'saudi',b:'nobody',name:'Saudi Arabia',kind:'Country',country:'Saudi Arabia',
+  aka:"Saudi KSA Riyadh Gulf",
+  claim:"No national official is elected. By law, the king must come from the founder's sons and their descendants.",
+  more:"The king appoints all 150 members of the national council. Women first voted in the 2015 municipal elections, and none have been held since.",
+  but:"Women can vote there now.",
+  ans:"They could, once, in 2015, for local councils. There hasn't been another election since.",
+  src:[["law", "Basic Law of Governance, Article 5", "1992", "Rule is limited to the founder's sons and their descendants.", "https://www.refworld.org/sites/default/files/2024-01/saudi_arabia_basic_law_of_governance_english.pdf"],
+   ["law", "Shura Council Law, via International IDEA", "As amended in 2013", "The king chooses all 150 members, at least 20% women.", "https://idea.int/node/56941"],
+   ["watch", "Freedom House: Saudi Arabia", "2026", "No officials at the national level are elected.", "https://freedomhouse.org/country/saudi-arabia/freedom-world/2026"],
+   ["news", "Gulf States Newsletter: voting in the Gulf", "September 2026", "No national elections, and an appointed council.", "https://gulfstatesnewsletter.substack.com/p/the-steady-erosion-of-democratic"]]},
+ {id:'qatar',b:'nobody',name:'Qatar',kind:'Country',country:'Qatar',
+  aka:"Qatari Doha Gulf",
+  claim:"Qatar held one national council election, in 2021. Then it ended them.",
+  more:"A 2024 referendum changed the constitution so the emir appoints every member. No women won seats in the one election held. Municipal elections continue, and women can vote in them.",
+  but:"The people voted to end it.",
+  ans:"They did, in an official referendum. The result is still that nobody, woman or man, elects the national council.",
+  src:[["law", "Constitution of Qatar, Article 77", "2024 edition", "The council's members are appointed by the emir.", "https://www.gco.gov.qa/wp-content/uploads/2025/09/permanent_constitution_state_qatar_en.pdf"],
+   ["watch", "International IDEA: the 2024 referendum", "November 2024", "Elections ended after a single vote.", "https://www.idea.int/democracytracker/report/qatar/november-2024"],
+   ["watch", "BTI: Qatar country report", "2026", "No women were elected in 2021.", "https://bti-project.org/en/reports/country-report/QAT"]]}
+];
+const $=i=>document.getElementById(i), cv=$('globe'), c=cv.getContext('2d');
+const C={};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches, MAX=15000, MIN=15;
+let cy=0,want=0,W=0,H=0,R=1,rot=[-18,-34],k=1,open=null,spin=!still,moving=0,fly=null,lo=[],hi=[],dirty=true;
+const proj=d3.geoOrthographic().clipAngle(90).precision(.4), path=d3.geoPath(proj,c);
+
+// ---- Light and dark
+const root=document.documentElement, sun='<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="4"/><path d="M11 1v3M11 18v3M1 11h3M18 11h3M4 4l2 2M16 16l2 2M4 18l2-2M16 6l2-2"/></svg>', moon='<svg width="22" height="22" fill="currentColor"><path d="M19 13.5A8.5 8.5 0 0 1 8.500 3 8.500 8.500 0 1 0 19 13.500z"/></svg>';
+let theme=root.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+try{theme=localStorage.getItem('theme')||theme}catch{}
+function paint(){root.dataset.theme=theme;const g=getComputedStyle(root);for(const n of ['bg','ink','sea','land','line','name','edge','shade','barred','blocked','less','nobody'])C[n]=g.getPropertyValue('--'+n).trim();
+ $('mode').innerHTML=theme==='dark'?sun:moon;$('mode').setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');dirty=true}
+$('mode').onclick=()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem('theme',theme)}catch{}paint()};
+paint();
+
+// ---- Places
+const on=new Set(BUCKETS.map(b=>b.id)), bucket=p=>BUCKETS.find(b=>b.id===p.b), shown=()=>places.filter(p=>on.has(p.b));
+const KIND={law:'The law',watch:'Watchdog',news:'Reporting'};
+const tint=id=>`--c:var(--${id});--k:${id==='less'||id==='blocked'?'#1c1300':id==='nobody'?'light-dark(#fff,#150a2e)':'#fff'}`;
+$('rows').innerHTML=BUCKETS.map(b=>`<label style="${tint(b.id)}"><input type="checkbox" id="f-${b.id}" checked>${b.name}</label>`).join('')+`<p id="note">${places.length} places so far. Blank means not checked yet.</p>`;
+function dots(){$('dots').innerHTML=BUCKETS.map(b=>`<i class="${on.has(b.id)?'on':''}" style="${tint(b.id)}"></i>`).join('')}
+function choose(){for(const b of BUCKETS)$('f-'+b.id).checked?on.add(b.id):on.delete(b.id);
+ $('title').textContent=on.size===1?BUCKETS.find(b=>on.has(b.id)).title:"Where women don't have a full vote";
+ $('list').innerHTML=shown().map(p=>`<button id="b-${p.id}">${p.name}</button>`).join('');shown().forEach(p=>$('b-'+p.id).onclick=()=>pick(p));
+ dots();if(open&&!shown().some(p=>p.id===open))pick(null);dirty=true}
+$('rows').onchange=choose;choose();
+const fold=h=>{$('rows').hidden=h;$('fold').setAttribute('aria-expanded',!h);if(W)size()};
+$('fold').onclick=()=>fold(!$('rows').hidden);if(innerWidth<800)fold(true);
+function pick(p){open=p?p.id:null;$('card').hidden=!p;try{history.replaceState(null,'',p?'#'+p.id:location.pathname+location.search)}catch{}document.body.classList.toggle('open',!!p);dirty=true;
+ if(!p)return go([-18,-34],1);
+ $('card').innerHTML=`<button id="close" aria-label="Close"><svg width="18" height="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button><h2>${p.name}</h2><small>${p.kind}</small><br><span class="tag" style="${tint(p.b)}">${bucket(p).name}</span><span class="say">${bucket(p).say}</span>
+<p class="claim">${p.claim}</p><button id="copy">Copy with sources</button><p>${p.more}</p>
+<div class="but"><b>“Yeah, but… ${p.but}”</b><p>${p.ans}</p></div>
+<h3>The receipts</h3>${p.nolaw?`<p class="nolaw"><b>No law to cite.</b> ${p.nolaw}</p>`:''}${p.src.slice().sort((a,b)=>(b[0]==='law')-(a[0]==='law')).map(r=>`<a class="src" href="${r[4]}"><i class="${r[0]}">${KIND[r[0]]}</i><strong>${r[1]}</strong><span>${r[3]}</span><em>${r[2]}</em></a>`).join('')}`;
+ const live=!/claude|anthropic|localhost/.test(location.hostname);const say=[`${p.name}: ${p.claim}`,'',...(p.nolaw?['No law to cite. '+p.nolaw]:[]),...p.src.slice().sort((a,b)=>(b[0]==='law')-(a[0]==='law')).map(r=>`${KIND[r[0]]}: ${r[1]} (${r[2]})\n${r[4]}`),...(live?['',location.origin+location.pathname+'#'+p.id]:[])].join('\n');
+ $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(say)}catch{const t=document.createElement('textarea');t.value=say;document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{ok=false}t.remove()}
+  const b=$('copy');if(b)b.textContent=ok?'Copied':"Couldn't copy";setTimeout(()=>{if($('copy')===b)b.textContent='Copy with sources'},1800)};
+ $('card').scrollTop=0;$('close').onclick=()=>pick(null);const g=spot(p);go([-g.at[0],-g.at[1]],Math.max(1.6,Math.min(6000,.42*Math.min(W,W<800?H*.42:H-200)/R/2/Math.sin(Math.min(1,g.r)))))}
+// ---- Search: listed places first, then any country on the map
+const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'), low=t=>t.toLowerCase();
+function look(){const v=low($('q').value.trim());if(!v){$('hits').innerHTML='';return}
+ const a=places.filter(p=>low(p.name+' '+p.aka+' '+p.kind).split(/[\s,]+/).some(w=>w.startsWith(v))||low(p.name).includes(v)).slice(0,5);
+ const b=hi.filter(o=>o.name&&low(o.name).startsWith(v)&&!places.some(p=>p.country===o.name)&&!a.some(p=>low(p.kind).includes(low(o.name)))).slice(0,Math.max(0,5-a.length));
+ $('hits').innerHTML=a.map(p=>`<button data-p="${p.id}" style="${tint(p.b)}">${p.name}<small>${bucket(p).name}</small></button>`).join('')+b.map(o=>`<button data-c="${esc(o.name)}">${esc(o.name)}<small>Not checked yet</small></button>`).join('')||'<p>No match. Try a country name.</p>'}
+const find=o=>{$('find').classList.toggle('on',o);$('open').setAttribute('aria-expanded',o);if(o)$('q').focus();else{$('q').value='';$('hits').innerHTML='';$('q').blur()}};
+$('open').onclick=()=>find(!$('find').classList.contains('on'));
+$('q').oninput=look;$('q').onfocus=look;
+$('q').onkeydown=e=>{if(e.key==='Enter'){const b=$('hits').querySelector('button');if(b)b.click()}if(e.key==='Escape')find(false)};
+$('hits').onclick=e=>{const b=e.target.closest('button');if(!b)return;find(false);
+ const p=places.find(p=>p.id===b.dataset.p);if(p){if(!on.has(p.b)){$('f-'+p.b).checked=true;choose()}return pick(p)}
+ const o=hi.find(o=>o.name===b.dataset.c);if(open)pick(null);if(o)go([-o.lab[0],-o.lab[1]],Math.max(1.6,Math.min(60,.35/Math.sin(Math.min(1,o.w)))))};
+cv.addEventListener('pointerdown',()=>find(false));
+addEventListener('keydown',e=>{if(e.target===$('q'))return;if(e.key==='Escape'&&open)pick(null);if(e.key==='+'||e.key==='=')setK(k*1.5);if(e.key==='-')setK(k/1.5)});
+function go(to,z){spin=false;const a=rot.slice(),dl=((to[0]-a[0]+540)%360+360)%360-180;
+ if(still){rot=to.slice();k=z;dirty=true;return}
+ fly={t0:performance.now(),ms:Math.max(z,k)>500?2600:1800,a,dl,b:to[1],k0:k,k1:z,dip:Math.min(Math.max(k,z)>4&&Math.abs(dl)>3?1:0,1)}}
+
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);R=Math.max(110,W<800?Math.min(W/2-14,(H-$('foot').offsetHeight-document.querySelector('header').offsetHeight-6)/2):H/2-66);dirty=true}
+const ro=new ResizeObserver(size);ro.observe(cv);
+
+const prep=w=>shapes(topojson.feature(w,w.objects.countries).features.filter(f=>f.properties.name!=='Vatican'));
+function shapes(list){return list.map(f=>{
+ let g=f.geometry;if(g.type==='MultiPolygon')g=g.coordinates.map(q=>({type:'Polygon',coordinates:q})).sort((a,b)=>d3.geoArea(b)-d3.geoArea(a))[0];
+ const mid=d3.geoCentroid(f);let r=0;d3.geoStream(f,{point(x,y){r=Math.max(r,d3.geoDistance(mid,[x,y]))},lineStart(){},lineEnd(){},polygonStart(){},polygonEnd(){},sphere(){}});
+ return{f,mid,r,name:f.properties.name,lab:d3.geoCentroid(g),w:Math.sqrt(d3.geoArea(g))}})}
+function draw(t){
+ const s=R*k,at=[-rot[0],-rot[1]];c.clearRect(0,0,W,H);
+ proj.scale(s).translate([W/2,cy]).rotate(rot).clipExtent([[-20,-20],[W+20,H+20]]);
+ c.fillStyle=C.sea;if(k>50)c.fillRect(0,0,W,H);else{c.beginPath();c.arc(W/2,cy,s,0,7);c.fill()}
+ const set=(moving||spin||fly)&&k<2.5||!hi.length?lo:hi, view=Math.asin(Math.min(1,Math.hypot(W/2,Math.max(cy,H-cy))/s));
+ c.beginPath();const seen=set.filter(o=>d3.geoDistance(o.mid,at)<view+o.r+.02);seen.forEach(o=>path(o.f));
+ c.fillStyle=C.land;c.fill();c.strokeStyle=C.line;c.lineWidth=.7;c.stroke();
+ // light from the upper left, fading out as you zoom in
+ if(k<6){const g=c.createRadialGradient(W/2-s*.4,cy-s*.45,0,W/2-s*.15,cy-s*.15,s*1.25);g.addColorStop(0,'rgba(255,255,255,.16)');g.addColorStop(.45,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${C.shade})`);c.globalAlpha=Math.min(1,(6-k)/3);c.beginPath();c.arc(W/2,cy,s,0,7);c.fillStyle=g;c.fill();c.globalAlpha=1}
+ if(k>1.8){c.font='600 13px "Libre Franklin",sans-serif';c.textAlign='center';c.fillStyle=C.name;
+  for(const o of seen)if(!shown().some(p=>p.country===o.name)&&d3.geoDistance(o.lab,at)<1.3&&o.w*s>c.measureText(o.name).width*1.1){const q=proj(o.lab);if(q)c.fillText(o.name,q[0],q[1])}}
+ for(const p of shown()){const q=ring(p,set);if(!q)continue;
+  c.beginPath();if(q.pts)for(const l of q.pts){l.forEach((a,i)=>i?c.lineTo(a[0],a[1]):c.moveTo(a[0],a[1]));c.closePath()}else path(q.geo);
+  c.lineJoin='round';c.lineWidth=q.w>60?2.5:1.5;c.strokeStyle=q.pts&&q.many?C[p.b]:C.edge;c.stroke();c.fillStyle=C[p.b];c.fill()}
+ for(const p of shown()){const q=ring(p,set);if(!q)continue;
+  c.textAlign='center';c.font='600 13px "Libre Franklin",sans-serif';
+  if(p.near&&q.w>60){const n=proj(p.near[1]);if(n){c.fillStyle=C.name;c.fillText(p.near[0],n[0],n[1])}}
+  if(k<1.5&&p.id!==open)continue;
+  c.font='600 15px "Libre Franklin",sans-serif';const m=proj(q.lab),y=q.many||q.w<c.measureText(p.label||p.name).width*1.3?m[1]-q.w*(q.many&&q.w>60?.3:.5)-10:m[1]+5;
+  c.lineJoin='round';c.lineWidth=5;c.strokeStyle=C.bg;c.strokeText(p.label||p.name,m[0],y);c.fillStyle=C.ink;c.fillText(p.label||p.name,m[0],y)}
+}
+// Where a place is and how big: country borders come from the loaded map, other places bring their own shape.
+function spot(p,set){if(p.shape)return p.spot||(p.spot={...shapes([{type:'Feature',properties:{},geometry:p.shape}])[0],at:p.at});
+ const o=(set||hi).find(o=>o.name===p.country)||hi.find(o=>o.name===p.country);return o&&{...o,at:o.mid}}
+// Small places are enlarged to MIN pixels when far out, so they can be seen; from there in, they are true size.
+function ring(p,set){const g=spot(p,set);if(!g||d3.geoDistance(g.at,[-rot[0],-rot[1]])>1.45+Math.min(.1,g.r))return null;
+ const w=2*g.r*proj.scale(),geo=g.f.geometry,many=geo.type==='MultiPolygon'&&g.r<.06,lab=g.r<.06?g.at:g.lab,min=many?20:MIN,m=proj(g.at);if(!m)return null;
+ if(w>=min)return{geo:g.f,w,lab,many,m};
+ const e=min/w,pts=(geo.type==='Polygon'?[geo.coordinates]:geo.coordinates).map(q=>q[0].map(v=>{const a=proj(v);return[m[0]+(a[0]-m[0])*e,m[1]+(a[1]-m[1])*e]}));
+ return{pts,w:min,lab,many,m}}
+let last=0;
+function tick(t){requestAnimationFrame(tick);const dt=Math.min(50,t-last);
+ if(!lo.length||!W)return void(last=t);
+ if(fly){const n=Math.min(1,(t-fly.t0)/fly.ms),e=n<.5?4*n**3:1-(2-2*n)**3/2;
+  rot=[fly.a[0]+fly.dl*e,fly.a[1]+(fly.b-fly.a[1])*e];k=Math.max(1,Math.exp(Math.log(fly.k0)*(1-e)+Math.log(fly.k1)*e-fly.dip*1.2*Math.sin(Math.PI*n)));if(n===1){k=fly.k1;fly=null}dirty=true}
+ else if(spin){rot[0]+=dt*.004;dirty=true}
+ {const top=document.querySelector('header').offsetHeight;want=W<800?(H-$('foot').offsetHeight+top)/2:H/2+20;if(!cy||still)cy=want;if(Math.abs(want-cy)>.5){cy+=(want-cy)*Math.min(1,dt*.006);dirty=true}}
+ if(!dirty){last=t;return}last=t;dirty=false;draw(t)}
+
+const stop=()=>{spin=false;fly=null}, setK=z=>{k=Math.max(1,Math.min(MAX,z));dirty=true}, pts=new Map();let gap=0,trip=0;
+cv.onpointerdown=e=>{stop();cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.offsetX,e.offsetY]);moving=1;if(pts.size===1)trip=0;gap=0};
+cv.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const n=[e.offsetX,e.offsetY],f=57.3/(R*k)/pts.size;
+ trip+=Math.hypot(n[0]-o[0],n[1]-o[1]);rot=[rot[0]+(n[0]-o[0])*f/Math.max(.3,Math.cos(rot[1]/57.3)),Math.max(-88,Math.min(88,rot[1]-(n[1]-o[1])*f))];pts.set(e.pointerId,n);
+ if(pts.size===2){const[a,b]=[...pts.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)setK(k*g/gap);gap=g}dirty=true};
+cv.onpointerup=cv.onpointercancel=e=>{if(!pts.delete(e.pointerId))return;gap=0;moving=pts.size?1:0;dirty=true;
+ if(e.type==='pointerup'&&!pts.size&&trip<8){let hit=null,d=18;const ll=proj.invert([e.offsetX,e.offsetY]);for(const p of shown()){const q=ring(p);if(!q)continue;const a=Math.hypot(q.m[0]-e.offsetX,q.m[1]-e.offsetY),m=q.geo&&ll&&d3.geoContains(q.geo,ll)?0:q.w<80?Math.max(0,a-q.w/2):99;if(m<d){d=m;hit=p}}if(hit)pick(hit)}};
+cv.addEventListener('wheel',e=>{e.preventDefault();stop();setK(k*Math.exp(-e.deltaY*.0016))},{passive:false});
+
+const get=u=>fetch(u).then(r=>{if(!r.ok)throw r.status;return r.json()});
+get('countries-110m.json').then(w=>{lo=prep(w);$('msg').hidden=true;$('msg').style.display='none';dirty=true;requestAnimationFrame(tick);return get('countries-50m.json')}).then(w=>{hi=prep(w);for(const o of hi)if(o.name==='Italy')o.f.geometry.coordinates=o.f.geometry.coordinates.map(q=>q.filter(r=>!r.every(v=>Math.abs(v[0]-12.45)<.1&&Math.abs(v[1]-41.9)<.1)));dirty=true;return get('detail.json')})
+ .then(l=>{const fine=shapes(l);hi=hi.filter(o=>!fine.some(x=>x.name===o.name)).concat(fine);dirty=true;const p=places.find(p=>'#'+p.id===location.hash);if(p)pick(p)}).catch(()=>{if(!lo.length)$('msg').textContent="The map didn't load. Reload the page to try again."});
+}</script></body></html>
