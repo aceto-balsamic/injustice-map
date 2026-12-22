@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Injustice map</title>
-<meta name="claude:search" content="An interactive world globe showing, in four colors, places where women can't vote, are kept from voting, have less say than men, or where nobody votes. Spin it, zoom in, and switch each color on or off, and tap a place to read what the rule is and where the facts come from. One centered globe, a search box, a checklist bottom left and a light and dark button. Also: women's suffrage map, voting rights globe.">
+<title>By Law</title>
+<meta name="claude:search" content="An interactive world globe showing where the law treats women and men differently: voting, work, divorce, inheritance, obeying a husband and retirement age. Pick a topic, spin the globe, and tap a country for the claim, the likely comeback and the sources. Also: women's rights map, gender discrimination law map, legal equality globe.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#15181d;--soft:#4c5563;--card:#fff;--sea:#a9cbdd;--sea2:#d3e6ef;--deep:#7fa9c0;--glow:120,170,200;--rim:255,255,255;--lift:rgba(38,70,92,.38);--back:#e9f0f4;--land:#f7f5ef;--line:#83949f;--name:#46525c;--hot:#d9102a;--barred:#d9102a;--blocked:#f07800;--less:#f2c200;--nobody:#7a55c7;--edge:#2b1a1a;--link:#a50c20;--shade:.3}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d11;--ink:#fff;--soft:#b9c1cd;--card:#1b2029;--sea:#12263d;--sea2:#1f4166;--deep:#0a1829;--glow:105,160,225;--rim:170,210,255;--lift:rgba(0,0,0,.55);--back:#151c28;--land:#9aabc0;--line:#33455c;--name:#0f1d2e;--hot:#ff2f45;--barred:#ff2f45;--blocked:#ff8f1f;--less:#ffd633;--nobody:#9a5cff;--edge:#fff;--link:#ff9aa5;--shade:.3}
+:root{color-scheme:light;--bg:#fff;--ink:#15181d;--soft:#4c5563;--card:#fff;--sea:#a9cbdd;--sea2:#d3e6ef;--deep:#7fa9c0;--glow:120,170,200;--rim:255,255,255;--lift:rgba(38,70,92,.38);--back:#e9f0f4;--land:#f7f5ef;--line:#83949f;--name:#46525c;--hot:#d9102a;--barred:#d9102a;--blocked:#f07800;--less:#f2c200;--nobody:#7a55c7;--teal:#0b8a86;--edge:#2b1a1a;--link:#a50c20;--shade:.3}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d11;--ink:#fff;--soft:#b9c1cd;--card:#1b2029;--sea:#12263d;--sea2:#1f4166;--deep:#0a1829;--glow:105,160,225;--rim:170,210,255;--lift:rgba(0,0,0,.55);--back:#151c28;--land:#9aabc0;--line:#33455c;--name:#0f1d2e;--hot:#ff2f45;--barred:#ff2f45;--blocked:#ff8f1f;--less:#ffd633;--nobody:#9a5cff;--teal:#19c2b6;--edge:#fff;--link:#ff9aa5;--shade:.3}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}html{background:var(--bg)}
 body{margin:0;background:radial-gradient(circle at 50% 52%,var(--back),var(--bg) 72%);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow:hidden;position:relative}
@@ -20,9 +20,13 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #foot>*{pointer-events:none}#filter,#card,.round{pointer-events:auto}
 #side{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex:none}
 .round{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);flex:none;box-shadow:0 2px 4px rgb(0 0 0/.16),0 8px 20px rgb(20 40 60/.2)}
-#filter{width:auto;max-width:210px;font-size:15px;background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgb(0 0 0/.12),0 8px 24px rgb(20 40 60/.16);overflow:hidden}
-#fold{width:100%;min-height:40px;padding:0 14px;background:none;display:flex;align-items:center;justify-content:space-between;font-weight:600}
-#dots{display:none;gap:5px;margin:0 10px 0 auto}#dots i{width:14px;height:14px;border-radius:4px;border:2px solid var(--c)}#dots i.on{background:var(--c)}#dots i{flex:none}#fold[aria-expanded=false] #dots{display:flex;margin:0}#fold[aria-expanded=false]{min-height:48px}#fold[aria-expanded=false] span:first-child{display:none}#fold[aria-expanded=false]{gap:14px}#filter:has(#fold[aria-expanded=false]){width:auto}#fold svg{transition:transform .2s}#fold[aria-expanded=false] svg{transform:rotate(180deg)}
+#filter{width:auto;max-width:250px;font-size:15px;background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgb(0 0 0/.12),0 8px 24px rgb(20 40 60/.16);overflow:hidden}
+#bar{display:flex;align-items:center}
+#topic{appearance:none;font:600 16px/1.2 "Libre Franklin",system-ui,sans-serif;color:var(--ink);background:none;border:0;height:48px;padding:0 24px 0 14px;cursor:pointer;flex:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='14' fill='none' stroke='%23889' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5l3-3 3 3M2 9l3 3 3-3'/%3E%3C/svg%3E") no-repeat right 8px center}
+#topic option{color:#111;background:#fff}
+#fold{min-height:48px;padding:0 14px 0 8px;background:none;display:flex;align-items:center;gap:12px}
+#dots{display:none;gap:5px}#dots i{flex:none;width:14px;height:14px;border-radius:4px;border:2px solid var(--c)}#dots i.on{background:var(--c)}#fold[aria-expanded=false] #dots{display:flex}
+#fold svg{transition:transform .2s}#fold[aria-expanded=false] svg{transform:rotate(180deg)}
 #rows{padding:0 6px 8px}#rows[hidden]{display:none}
 #rows label{display:flex;gap:9px;padding:0 8px;border-radius:8px;cursor:pointer;min-height:30px;align-items:center}@media(pointer:coarse){#rows label{min-height:44px}}
 #rows label:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
@@ -39,7 +43,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #card .claim{font-size:20px;line-height:1.35;font-weight:600;margin:12px 0}
 #copy{min-height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--card);font-weight:600}
 .but{background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:12px;padding:12px 14px;margin:14px 0}.but p{margin:4px 0 0!important}
-.say{display:block;font-size:14px;color:var(--soft);margin-top:6px}.nolaw{font-size:15px}#card h3{font:400 26px/1.1 "League Gothic",Impact,sans-serif;margin:18px 0 4px}
+.say{display:block;font-size:14px;color:var(--soft);margin-top:6px}.nolaw{font-size:15px}#card ul{margin:0;padding-left:20px}.also{display:grid;gap:6px;margin-top:8px}.also button{text-align:left;min-height:44px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,transparent);display:flex;gap:8px;align-items:center}.also button::before{content:"";flex:none;width:14px;height:14px;border-radius:4px;background:var(--c)}#card h3{font:400 26px/1.1 "League Gothic",Impact,sans-serif;margin:18px 0 4px}
 #card .src{display:block;padding:10px 0;color:var(--ink);text-decoration:none;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
 .src strong{display:block;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:3px}.src span{display:block;font-size:15px}
 .src em{display:block;font-style:normal;font-size:13px;color:var(--soft)}
@@ -66,22 +70,40 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <canvas id="globe" aria-label="World globe. Drag to spin, pinch or scroll to zoom."></canvas>
-<header><h1 id="title">Where women don't have a full vote</h1></header>
+<header><h1 id="title">By Law: women don't have a full vote</h1></header>
 <div id="find"><input id="q" type="search" placeholder="Search a place" aria-label="Search a country or place" autocomplete="off"><button id="open" class="round" aria-label="Search" aria-expanded="false"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg></button><div id="hits"></div></div>
 <div id="msg">Loading the globe…</div>
 <nav id="list" aria-label="Places"></nav>
-<div id="foot"><section id="filter" aria-label="What the map shows"><button id="fold" aria-label="Show on the map" aria-expanded="true" aria-controls="rows"><span>Show on the map</span><span id="dots"></span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.500l5 5 5-5"/></svg></button><div id="rows"></div></section><div id="side"><section id="card" aria-live="polite" hidden></section><button id="mode" class="round"></button></div></div>
+<div id="foot"><section id="filter" aria-label="What the map shows"><div id="bar"><select id="topic" aria-label="Topic"></select><button id="fold" aria-label="Colors on the map" aria-expanded="true" aria-controls="rows"><span id="dots"></span><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.500l5 5 5-5"/></svg></button></div><div id="rows"></div></section><div id="side"><section id="card" aria-live="polite" hidden></section><button id="mode" class="round"></button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script>{
 // ---- Data. A bucket is a color, a name and a one-line rule. A place names its bucket.
 // src rows: [type, title, date, what it proves, link]. Types are law, watch (independent watchdog) and news.
 // Whole countries use "country" (the border comes from the map data); anything else brings its own "shape".
+// A topic is one entry in the menu. Its buckets are the colors on the map.
+const TOPICS=[
+ {id:'vote',name:'Voting',title:"women don't have a full vote"},
+ {id:'work',name:'Work',title:"women can't take every job"},
+ {id:'divorce',name:'Divorce',title:"divorce isn't equal"},
+ {id:'inherit',name:'Inheritance',title:"inheritance isn't equal"},
+ {id:'obey',name:'Obedience',title:'husbands rank above wives'},
+ {id:'retire',name:'Retirement',title:'men and women retire at different ages'}];
 const BUCKETS=[
- {id:'barred',name:"Women can't vote",say:'Some men can. Women are shut out by rule.',title:"Where women can't vote"},
- {id:'blocked',name:'Blocked in practice',say:'The law lets women vote, but they are stopped.',title:'Where women are kept from voting'},
- {id:'less',name:'Men get more say',say:'Women vote, but the rules favor men.',title:'Where men get more say'},
- {id:'nobody',name:'Nobody votes',say:'No national elections, for women or men.',title:'Where nobody votes'}];
+ {t:'vote',id:'barred',c:'barred',name:"Women can't vote",say:'Some men can. Women are shut out by rule.',title:"By Law: women can't vote"},
+ {t:'vote',id:'blocked',c:'blocked',name:'Blocked in practice',say:'The law lets women vote, but they are stopped.',title:'Against the law: women kept from voting'},
+ {t:'vote',id:'less',c:'less',name:'Men get more say',say:'Women vote, but the rules favor men.',title:'By Law: men get more say'},
+ {t:'vote',id:'nobody',c:'nobody',name:'Nobody votes',say:'No national elections, for women or men.',title:'By Law: nobody votes'},
+ {t:'work',id:'w2',c:'barred',name:'Two or more limits',say:'The law limits women at work in several ways.'},
+ {t:'work',id:'w1',c:'blocked',name:'One limit',say:'The law limits women at work in one way.'},
+ {t:'divorce',id:'d2',c:'barred',name:'Divorce differs',say:'Women and men face different divorce rules.'},
+ {t:'divorce',id:'d1',c:'less',name:'Only remarriage differs',say:'Divorce is equal. Remarrying is not.'},
+ {t:'inherit',id:'i2',c:'barred',name:'Children and spouses',say:'Unequal for both daughters and widows.'},
+ {t:'inherit',id:'ik',c:'blocked',name:'Children only',say:'Sons and daughters inherit differently.'},
+ {t:'inherit',id:'is',c:'less',name:'Spouses only',say:'Widows and widowers inherit differently.'},
+ {t:'obey',id:'o2',c:'barred',name:'Wife must obey',say:'The law requires a wife to obey her husband.'},
+ {t:'obey',id:'o1',c:'less',name:'Husband heads the home',say:'No duty to obey, but he ranks first.'},
+ {t:'retire',id:'r1',c:'teal',name:'Ages differ',say:'Often men work longer. The data does not say who.'}];
 const places=[
  {id:'vatican',b:'barred',name:'Vatican City',kind:'City-state',at:[12.4520,41.9037],near:['Rome',[12.4600,41.8985]],shape:{"type":"Polygon","coordinates":[[[12.4555,41.90746],[12.45576,41.90628],[12.45771,41.90583],[12.45764,41.90325],[12.45768,41.90324],[12.45772,41.90323],[12.45774,41.90322],[12.45777,41.90321],[12.4578,41.9032],[12.45784,41.90318],[12.45788,41.90316],[12.45792,41.90314],[12.45796,41.90311],[12.458,41.90308],[12.45802,41.90306],[12.45804,41.90304],[12.45806,41.90302],[12.45807,41.903],[12.45809,41.90299],[12.45811,41.90298],[12.45813,41.90296],[12.45814,41.90294],[12.45816,41.90293],[12.45817,41.90291],[12.45819,41.90289],[12.4582,41.90287],[12.45822,41.90285],[12.45824,41.90283],[12.45825,41.90282],[12.45826,41.9028],[12.45828,41.90278],[12.45829,41.90276],[12.45831,41.90274],[12.45833,41.90271],[12.45836,41.90267],[12.45838,41.90263],[12.45841,41.90258],[12.45844,41.90252],[12.45846,41.90246],[12.45847,41.90239],[12.45849,41.9023],[12.4585,41.90224],[12.45851,41.90205],[12.4585,41.90198],[12.45849,41.90189],[12.45848,41.90179],[12.45845,41.9017],[12.45843,41.90165],[12.45842,41.90162],[12.4584,41.90159],[12.45838,41.90157],[12.45835,41.90154],[12.45833,41.90151],[12.45831,41.90148],[12.45828,41.90145],[12.45825,41.90142],[12.45823,41.9014],[12.4582,41.90137],[12.45817,41.90134],[12.45813,41.90132],[12.45809,41.90129],[12.45807,41.90126],[12.45803,41.90124],[12.458,41.90122],[12.45796,41.9012],[12.45792,41.90118],[12.45788,41.90116],[12.45783,41.90114],[12.45779,41.90112],[12.45775,41.90111],[12.4577,41.90109],[12.45764,41.90108],[12.45762,41.90107],[12.45723,41.90103],[12.4572,41.90103],[12.45717,41.90104],[12.45713,41.90104],[12.45709,41.90104],[12.45705,41.90105],[12.45701,41.90106],[12.45698,41.90106],[12.45695,41.90107],[12.45692,41.90108],[12.45689,41.90109],[12.45687,41.90109],[12.45684,41.9011],[12.45682,41.90111],[12.4568,41.90112],[12.45678,41.90113],[12.45676,41.90114],[12.45674,41.90114],[12.45672,41.90115],[12.45671,41.90116],[12.45669,41.90118],[12.45668,41.90119],[12.45666,41.9012],[12.45665,41.90121],[12.45664,41.90122],[12.45662,41.90123],[12.45661,41.90124],[12.4566,41.90125],[12.45658,41.90126],[12.45657,41.90127],[12.45656,41.90128],[12.45655,41.90129],[12.45653,41.9013],[12.45652,41.90132],[12.4565,41.90133],[12.45649,41.90134],[12.45647,41.90135],[12.45477,41.90097],[12.45426,41.90093],[12.45403,41.90068],[12.45418,41.90067],[12.45408,41.90039],[12.45397,41.90026],[12.45249,41.90045],[12.45244,41.90034],[12.4516,41.90037],[12.45069,41.90052],[12.45071,41.90073],[12.44871,41.90092],[12.44869,41.90078],[12.44798,41.90068],[12.44779,41.90081],[12.44796,41.90096],[12.44673,41.9017],[12.44656,41.90155],[12.44574,41.90186],[12.44655,41.90226],[12.44683,41.90211],[12.44774,41.9029],[12.4476,41.90303],[12.44777,41.90332],[12.44824,41.90358],[12.4485,41.90347],[12.44889,41.90455],[12.44867,41.90461],[12.44873,41.90495],[12.4491,41.90508],[12.4493,41.90491],[12.45039,41.90575],[12.45021,41.90584],[12.45041,41.90645],[12.45129,41.90654],[12.45134,41.90634],[12.45189,41.90642],[12.45189,41.90647],[12.45247,41.90664],[12.45314,41.90672],[12.45316,41.90667],[12.45385,41.90685],[12.45379,41.90703],[12.4555,41.90746]]]},
   aka:"Holy See Catholic Church pope Rome",
@@ -184,55 +206,100 @@ const places=[
 ];
 const $=i=>document.getElementById(i), cv=$('globe'), c=cv.getContext('2d');
 const C={};
+// ---- World Bank answers: laws.json lists, per country, the questions answered "No".
+const FACT={job:"A woman can't get a job in the same way as a man.",night:"A woman can't work at night in the same way as a man.",dang:"A woman can't take a job deemed dangerous in the same way as a man.",ind:"A woman can't work in an industrial job in the same way as a man.",
+ div:"A woman can't get a divorce in the same way as a man.",rem:"A woman doesn't have the same rights to remarry as a man.",kids:"Sons and daughters don't have equal rights to inherit from their parents.",sp:"Widows and widowers don't have equal rights to inherit.",
+ obey:"The law requires a married woman to obey her husband.",head:"A woman can't be head of household in the same way as a man.",ret:"The law sets different ages for men and women to retire with full benefits."};
+const ASK={work:['job','night','dang','ind'],divorce:['div','rem'],inherit:['kids','sp'],obey:['obey','head'],retire:['ret']};
+const RULE={work:n=>n.length>1?'w2':'w1',divorce:n=>n.includes('div')?'d2':'d1',inherit:n=>n.length>1?'i2':n[0]==='kids'?'ik':'is',obey:n=>n.includes('obey')?'o2':'o1',retire:()=>'r1'};
+const BANK=['watch','World Bank: Women, Business and the Law 2026','Law as of October 2025'], BANKURL='https://wbl.worldbank.org/en/data/download-data';
+const HAND=['watch','World Bank: how it scores marriage law','Methodology handbook','What counts as equal, and what does not.','https://wbl.worldbank.org/content/dam/sites/wbl/documents/2025/ENG_WBL_Methodology%20Handbook_Marriage.pdf'];
+const PENSION=['watch','World Bank: are women equal when they reach old age?','2020','Women often retire earlier, which can also shrink their pensions.','https://blogs.worldbank.org/en/developmenttalk/are-women-finally-equal-when-they-reach-old-age'];
+let LAWS=[];
+function addLaws(rows){LAWS=rows;
+ // The World Bank scores a divorce ban as unequal, but a ban on everyone is not a difference between women and men.
+ for(const r of rows)if(r.iso==='phl')r.no=r.no.filter(q=>q!=='div'&&q!=='rem');
+ for(const r of rows)for(const t in ASK){const n=ASK[t].filter(q=>r.no.includes(q));if(!n.length)continue;
+ const f=n.map(q=>FACT[q]),list=t==='work'&&n.length>1;
+ places.push({id:t+'-'+r.iso,b:RULE[t](n),auto:true,name:r.name,kind:'Country or territory',country:r.map,aka:'',
+  claim:list?'The law limits which jobs or hours women can work.':f.join(' '),
+  more:(list?f.join(' ')+' ':'')+"This is the World Bank's reading of the law in the main business city. Other regions can differ.",
+  but:t==='retire'?"Doesn't that help women?":'Says who?',
+  ans:t==='retire'?"Often, yes. Where ages differ, women usually retire earlier, so men work longer. It can also leave women with smaller pensions. This data doesn't say who retires later here.":"The World Bank's legal researchers, who ask the same questions in 190 economies."+(t==='divorce'?' They count some rules that protect wives as equal, so laws that hurt men may be missing.':''),
+  one:"We haven't linked the law itself yet.",
+  src:[[...BANK,'It answers “no” to equal treatment here on '+(n.length>1?n.length+' questions':'this question')+'.',BANKURL],...(t==='obey'||t==='divorce'?[HAND]:[]),...(t==='retire'?[PENSION]:[])]})}}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches, MAX=15000, MIN=15;
-let cap=3,slow=0,cy=0,want=0,W=0,H=0,R=1,rot=[-18,-34],k=1,open=null,spin=!still,moving=0,fly=null,lo=[],hi=[],dirty=true;
+const start=location.hash;let cap=3,slow=0,cy=0,want=0,W=0,H=0,R=1,rot=[-18,-34],k=1,open=null,spin=!still,moving=0,fly=null,lo=[],hi=[],dirty=true;
 const proj=d3.geoOrthographic().clipAngle(90).precision(.3), path=d3.geoPath(proj,c);
 
 // ---- Light and dark
 const root=document.documentElement, sun='<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="4"/><path d="M11 1v3M11 18v3M1 11h3M18 11h3M4 4l2 2M16 16l2 2M4 18l2-2M16 6l2-2"/></svg>', moon='<svg width="22" height="22" fill="currentColor"><path d="M19 13.5A8.5 8.5 0 0 1 8.500 3 8.500 8.500 0 1 0 19 13.500z"/></svg>';
 let theme=root.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 try{theme=localStorage.getItem('theme')||theme}catch{}
-function paint(){root.dataset.theme=theme;const g=getComputedStyle(root);for(const n of ['bg','ink','sea','land','line','name','edge','shade','sea2','deep','glow','lift','rim','barred','blocked','less','nobody'])C[n]=g.getPropertyValue('--'+n).trim();
+function paint(){root.dataset.theme=theme;const g=getComputedStyle(root);for(const n of ['bg','ink','sea','land','line','name','edge','shade','sea2','deep','glow','lift','rim','barred','blocked','less','nobody','teal'])C[n]=g.getPropertyValue('--'+n).trim();
  $('mode').innerHTML=theme==='dark'?sun:moon;$('mode').setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');dirty=true}
 $('mode').onclick=()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem('theme',theme)}catch{}paint()};
 paint();
 
 // ---- Places
-const on=new Set(BUCKETS.map(b=>b.id)), bucket=p=>BUCKETS.find(b=>b.id===p.b), shown=()=>places.filter(p=>on.has(p.b));
+let topic='vote',vis=[];
+const on=new Set(BUCKETS.map(b=>b.id)), bucket=p=>BUCKETS.find(b=>b.id===p.b), mine=()=>BUCKETS.filter(b=>b.t===topic), shown=()=>vis;
 const KIND={law:'The law',watch:'Watchdog',news:'Reporting'};
 const tint=id=>`--c:var(--${id});--k:${id==='less'||id==='blocked'?'#1c1300':id==='nobody'?'#fff':'#fff'}`;
-$('rows').innerHTML=BUCKETS.map(b=>`<label style="${tint(b.id)}"><input type="checkbox" id="f-${b.id}" checked>${b.name}</label>`).join('')+`<p id="note">${places.length} places so far. Blank means not checked yet.</p>`;
-function dots(){$('dots').innerHTML=BUCKETS.map(b=>`<i class="${on.has(b.id)?'on':''}" style="${tint(b.id)}"></i>`).join('')}
-function choose(){for(const b of BUCKETS)$('f-'+b.id).checked?on.add(b.id):on.delete(b.id);
- $('title').textContent=on.size===1?BUCKETS.find(b=>on.has(b.id)).title:"Where women don't have a full vote";
- $('list').innerHTML=shown().map(p=>`<button id="b-${p.id}">${p.name}</button>`).join('');shown().forEach(p=>$('b-'+p.id).onclick=()=>pick(p));
- dots();if(open&&!shown().some(p=>p.id===open))pick(null);dirty=true}
-$('rows').onchange=choose;choose();
+$('topic').innerHTML=TOPICS.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+function dots(){$('dots').innerHTML=mine().map(b=>`<i class="${on.has(b.id)?'on':''}" style="${tint(b.c)}"></i>`).join('')}
+function setTopic(t){topic=t;$('topic').value=t;for(const b of mine())on.add(b.id);
+ const n=places.filter(p=>bucket(p).t===t).length;
+ $('rows').innerHTML=mine().map(b=>`<label style="${tint(b.c)}"><input type="checkbox" id="f-${b.id}" checked>${b.name}</label>`).join('')+`<p id="note">${n} places${t==='vote'?' so far. Blank means not checked yet.':'. Tap a blank country to see what was checked.'}</p>`;choose()}
+function choose(){const m=mine();for(const b of m)$('f-'+b.id).checked?on.add(b.id):on.delete(b.id);
+ const left=m.filter(b=>on.has(b.id));$('title').textContent=left.length===1&&left[0].title||'By Law: '+TOPICS.find(t=>t.id===topic).title;
+ vis=places.filter(p=>on.has(p.b)&&bucket(p).t===topic);
+ $('list').innerHTML=vis.map(p=>`<button id="b-${p.id}">${p.name}</button>`).join('');vis.forEach(p=>$('b-'+p.id).onclick=()=>pick(p));
+ dots();if(open&&!vis.some(p=>p.id===open))pick(null);if(W)size();dirty=true}
+$('topic').onchange=()=>{const t=$('topic').value;setTopic(t);mark(t==='vote'?'':t)};
+const mark=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch{}};
+$('rows').onchange=choose;setTopic('vote');
 const fold=h=>{$('rows').hidden=h;$('fold').setAttribute('aria-expanded',!h);if(W)size()};
 $('fold').onclick=()=>fold(!$('rows').hidden);if(innerWidth<800)fold(true);
-function pick(p){open=p?p.id:null;$('card').hidden=!p;try{history.replaceState(null,'',p?'#'+p.id:location.pathname+location.search)}catch{}document.body.classList.toggle('open',!!p);dirty=true;
+// What else the law says about the same country, as buttons
+const also=(country,t)=>{const l=places.filter(p=>p.country===country&&bucket(p).t!==t);return l.length?`<h3>Also in ${l[0].name}</h3><div class="also">${l.map(p=>`<button data-p="${p.id}" style="${tint(bucket(p).c)}"><b>${TOPICS.find(x=>x.id===bucket(p).t).name}</b> ${bucket(p).name}</button>`).join('')}</div>`:''};
+const receipts=src=>src.slice().sort((a,b)=>(b[0]==='law')-(a[0]==='law')).map(r=>`<a class="src" href="${r[4]}"><i class="${r[0]}">${KIND[r[0]]}</i><strong>${r[1]}</strong><span>${r[3]}</span><em>${r[2]}</em></a>`).join('');
+const top=(name,kind)=>`<button id="close" aria-label="Close"><svg width="18" height="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button><h2>${name}</h2><small>${kind}</small>`;
+const zoomTo=p=>{const g=spot(p);if(g)go([-g.at[0],-g.at[1]],Math.max(1.6,Math.min(6000,.42*Math.min(W,W<800?H*.42:H-200)/R/2/Math.sin(Math.min(1,g.r)))))};
+const wire=()=>{$('card').scrollTop=0;$('close').onclick=()=>pick(null);$('card').querySelectorAll('.also button').forEach(b=>b.onclick=()=>{const p=places.find(p=>p.id===b.dataset.p);setTopic(bucket(p).t);pick(p)})};
+// A country with nothing found on this topic, or not checked
+function clear(map){const r=LAWS.find(r=>r.map===map),t=TOPICS.find(t=>t.id===topic),name=esc(r?r.name:map),us=map==='United States of America'&&topic==='divorce';
+ const ban=map==='Philippines'&&topic==='divorce',done=r&&ASK[topic]&&!ban;open='clear';$('card').hidden=false;document.body.classList.add('open');mark('');dirty=true;
+ $('card').innerHTML=top(name,t.name)+`<p class="claim">${ban?'Banned for almost everyone.':done?'No difference found here.':'Not checked yet.'}</p>`+(ban?`<p>The Philippines has no general divorce law for women or men, with an exception for Muslims. The World Bank scores that as unequal. We leave it blank, because this map shows where the law treats women and men differently.</p><h3>The receipts</h3>`+receipts([['news','Rappler: divorce is still illegal in the Philippines','2025','No divorce law has passed.','https://www.rappler.com/newsbreak/fact-check/divorce-remains-illegal-philippines/'],HAND]):done?`<p>The World Bank asked ${ASK[topic].length>1?'these questions':'this question'} and found equal treatment in the written law:</p><ul>${ASK[topic].map(q=>`<li>${YES[q]}</li>`).join('')}</ul><p>It covers the main business city only, and only these questions.</p>`:`<p>We don't have an answer for ${name} on this topic. Blank doesn't mean equal.</p>`)
+ +(us?`<div class="but"><b>“Yeah, but… US divorce favors women.”</b><p>The written law is neutral. The results are uneven: in 2018, about 80% of custodial parents were mothers. People disagree about how much of that is court bias. This map colors laws, not results.</p></div>`:'')
+ +(done?`<h3>The receipts</h3>`+receipts([...(us?[['law','Orr v. Orr, US Supreme Court','1979',"States can't make only husbands pay alimony.",'https://supreme.justia.com/cases/federal/us/440/268/case.html'],['watch','US Census: custodial mothers and fathers','2018 data','About 20% of custodial parents were fathers.','https://www.census.gov/content/dam/Census/library/publications/2020/demo/p60-269.pdf']]:[]),[...BANK,'It answers “yes” to equal treatment here.',BANKURL]]):'')+also(map,topic);
+ wire();zoomTo({country:map})}
+const YES={job:'Can a woman get a job in the same way as a man?',night:'Can she work at night in the same way?',dang:'Can she take a job deemed dangerous in the same way?',ind:'Can she work in an industrial job in the same way?',div:'Can a woman get a divorce in the same way as a man?',rem:'Does she have the same rights to remarry?',kids:'Do sons and daughters have equal inheritance rights?',sp:'Do widows and widowers have equal inheritance rights?',obey:'Is the law free of any duty for a wife to obey her husband?',head:'Can a woman be head of household in the same way as a man?',ret:'Is the full retirement age the same for men and women?'};
+function pick(p){open=p?p.id:null;$('card').hidden=!p;mark(p?p.id:topic==='vote'?'':topic);document.body.classList.toggle('open',!!p);dirty=true;
  if(!p)return go([-18,-34],1);
- $('card').innerHTML=`<button id="close" aria-label="Close"><svg width="18" height="18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button><h2>${p.name}</h2><small>${p.kind}</small><br><span class="tag" style="${tint(p.b)}">${bucket(p).name}</span><span class="say">${bucket(p).say}</span>
+ $('card').innerHTML=top(p.name,p.kind)+`<br><span class="tag" style="${tint(bucket(p).c)}">${bucket(p).name}</span><span class="say">${bucket(p).say}</span>
 <p class="claim">${p.claim}</p><button id="copy">Copy with sources</button><p>${p.more}</p>
 <div class="but"><b>“Yeah, but… ${p.but}”</b><p>${p.ans}</p></div>
-<h3>The receipts</h3>${p.nolaw?`<p class="nolaw"><b>No law to cite.</b> ${p.nolaw}</p>`:''}${p.src.slice().sort((a,b)=>(b[0]==='law')-(a[0]==='law')).map(r=>`<a class="src" href="${r[4]}"><i class="${r[0]}">${KIND[r[0]]}</i><strong>${r[1]}</strong><span>${r[3]}</span><em>${r[2]}</em></a>`).join('')}`;
- const live=!/claude|anthropic|localhost/.test(location.hostname);const say=[`${p.name}: ${p.claim}`,'',...(p.nolaw?['No law to cite. '+p.nolaw]:[]),...p.src.slice().sort((a,b)=>(b[0]==='law')-(a[0]==='law')).map(r=>`${KIND[r[0]]}: ${r[1]} (${r[2]})\n${r[4]}`),...(live?['',location.origin+location.pathname+'#'+p.id]:[])].join('\n');
+<h3>The receipts</h3>${p.nolaw?`<p class="nolaw"><b>No law to cite.</b> ${p.nolaw}</p>`:''}${p.one?`<p class="nolaw"><b>One source so far.</b> ${p.one}</p>`:''}${receipts(p.src)}${p.country?also(p.country,topic):''}`;
+ const live=!/claude|anthropic|localhost/.test(location.hostname);const say=[`${p.name}: ${p.claim}`,'',...(p.nolaw?['No law to cite. '+p.nolaw]:[]),...(p.one?['One source so far. '+p.one]:[]),...p.src.slice().sort((a,b)=>(b[0]==='law')-(a[0]==='law')).map(r=>`${KIND[r[0]]}: ${r[1]} (${r[2]})\n${r[4]}`),...(live?['',location.origin+location.pathname+'#'+p.id]:[])].join('\n');
  $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(say)}catch{const t=document.createElement('textarea');t.value=say;document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{ok=false}t.remove()}
   const b=$('copy');if(b)b.textContent=ok?'Copied':"Couldn't copy";setTimeout(()=>{if($('copy')===b)b.textContent='Copy with sources'},1800)};
- $('card').scrollTop=0;$('close').onclick=()=>pick(null);const g=spot(p);go([-g.at[0],-g.at[1]],Math.max(1.6,Math.min(6000,.42*Math.min(W,W<800?H*.42:H-200)/R/2/Math.sin(Math.min(1,g.r)))))}
+ wire();zoomTo(p)}
 // ---- Search: listed places first, then any country on the map
 const esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'), low=t=>t.toLowerCase();
 function look(){const v=low($('q').value.trim());if(!v){$('hits').innerHTML='';return}
- const a=places.filter(p=>low(p.name+' '+p.aka+' '+p.kind).split(/[\s,]+/).some(w=>w.startsWith(v))||low(p.name).includes(v)).slice(0,5);
- const b=hi.filter(o=>o.name&&low(o.name).startsWith(v)&&!places.some(p=>p.country===o.name)&&!a.some(p=>low(p.kind).includes(low(o.name)))).slice(0,Math.max(0,5-a.length));
- $('hits').innerHTML=a.map(p=>`<button data-p="${p.id}" style="${tint(p.b)}">${p.name}<small>${bucket(p).name}</small></button>`).join('')+b.map(o=>`<button data-c="${esc(o.name)}">${esc(o.name)}<small>Not checked yet</small></button>`).join('')||'<p>No match. Try a country name.</p>'}
+ const hit=p=>low(p.name+' '+(p.aka||'')+' '+p.kind).split(/[\s,]+/).some(w=>w.startsWith(v))||low(p.name).includes(v);
+ const a=places.filter(p=>(!p.auto&&!p.country||bucket(p).t===topic)&&hit(p)).slice(0,5);
+ const nm=o=>(LAWS.find(r=>r.map===o.name)||o).name;
+ const b=hi.filter(o=>o.name&&(low(nm(o)).startsWith(v)||low(nm(o)).includes(' '+v)||v==='usa'&&o.name==='United States of America')&&!a.some(p=>p.country===o.name)).slice(0,Math.max(0,5-a.length));
+ $('hits').innerHTML=a.map(p=>`<button data-p="${p.id}" style="${tint(bucket(p).c)}">${p.name}<small>${bucket(p).name}</small></button>`).join('')+b.map(o=>`<button data-c="${esc(o.name)}">${esc(nm(o))}<small>${ASK[topic]&&LAWS.some(r=>r.map===o.name)?'No difference found':'Not checked yet'}</small></button>`).join('')||'<p>No match. Try a country name.</p>'}
 const find=o=>{$('find').classList.toggle('on',o);$('open').setAttribute('aria-expanded',o);if(o)$('q').focus();else{$('q').value='';$('hits').innerHTML='';$('q').blur()}};
 $('open').onclick=()=>find(!$('find').classList.contains('on'));
 $('q').oninput=look;$('q').onfocus=look;
 $('q').onkeydown=e=>{if(e.key==='Enter'){const b=$('hits').querySelector('button');if(b)b.click()}if(e.key==='Escape')find(false)};
 $('hits').onclick=e=>{const b=e.target.closest('button');if(!b)return;find(false);
- const p=places.find(p=>p.id===b.dataset.p);if(p){if(!on.has(p.b)){$('f-'+p.b).checked=true;choose()}return pick(p)}
- const o=hi.find(o=>o.name===b.dataset.c);if(open)pick(null);if(o)go([-o.lab[0],-o.lab[1]],Math.max(1.6,Math.min(60,.35/Math.sin(Math.min(1,o.w)))))};
+ const p=places.find(p=>p.id===b.dataset.p);if(p){if(bucket(p).t!==topic||!on.has(p.b))setTopic(bucket(p).t);return pick(p)}
+ if(b.dataset.c)clear(b.dataset.c)};
 cv.addEventListener('pointerdown',()=>find(false));
 addEventListener('keydown',e=>{if(e.target===$('q'))return;if(e.key==='Escape'&&open)pick(null);if(e.key==='+'||e.key==='=')setK(k*1.5);if(e.key==='-')setK(k/1.5)});
 function go(to,z){spin=false;const a=rot.slice(),dl=((to[0]-a[0]+540)%360+360)%360-180;
@@ -251,7 +318,7 @@ function draw(t){
  const s=R*k,at=[-rot[0],-rot[1]];c.clearRect(0,0,W,H);
  proj.precision((moving||spin||fly)&&k<2.5?0:.3).scale(s).translate([W/2,cy]).rotate(rot).clipExtent([[-20,-20],[W+20,H+20]]);
  backdrop(s);
- const set=(moving||spin||fly)&&k<2.5||!hi.length?lo:hi, view=Math.asin(Math.min(1,Math.hypot(W/2,Math.max(cy,H-cy))/s));
+ const crowd=vis.length>14,set=(moving||spin||fly)&&k<2.5||!hi.length?lo:hi, view=Math.asin(Math.min(1,Math.hypot(W/2,Math.max(cy,H-cy))/s));
  const seen=set.filter(o=>d3.geoDistance(o.mid,at)<view+o.r+.02),land=new Path2D(),pen=d3.geoPath(proj,land),up=Math.min(3.2,1.2+k*.4);seen.forEach(o=>pen(o.f));
  c.save();c.translate(up*.7,up);c.fillStyle=C.lift;c.fill(land);c.restore();
  c.fillStyle=C.land;c.fill(land);c.strokeStyle=C.line;c.lineWidth=.6;c.stroke(land);
@@ -261,13 +328,14 @@ function draw(t){
   for(const o of seen)if(!shown().some(p=>p.country===o.name)&&d3.geoDistance(o.lab,at)<1.3&&o.w*s>c.measureText(o.name).width*1.1){const q=proj(o.lab);if(q)c.fillText(o.name,q[0],q[1])}}
  for(const p of shown()){const q=ring(p,set);if(!q)continue;
   c.beginPath();if(q.pts)for(const l of q.pts){l.forEach((a,i)=>i?c.lineTo(a[0],a[1]):c.moveTo(a[0],a[1]));c.closePath()}else path(q.geo);
-  c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=q.w>60?14:6;c.shadowOffsetY=q.w>60?4:2;c.fillStyle=C[p.b];c.fill();c.restore();
-  c.lineJoin='round';c.lineWidth=q.w>60?2:1.2;c.strokeStyle=q.pts&&q.many?C[p.b]:C.edge;c.stroke();c.fillStyle=C[p.b];c.fill()}
- for(const p of shown()){const q=ring(p,set);if(!q)continue;
+  const col=C[bucket(p).c];if(!crowd){c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=q.w>60?14:6;c.shadowOffsetY=q.w>60?4:2;c.fillStyle=col;c.fill();c.restore()}
+  c.lineJoin='round';c.lineWidth=crowd?(k>3?1.6:.9):q.w>60?2:1.2;c.strokeStyle=q.pts&&q.many?col:C.edge;c.stroke();c.fillStyle=col;c.fill()}
+ const boxes=[];for(const p of crowd&&open?[...shown()].sort((a,b)=>(b.id===open)-(a.id===open)):shown()){const q=ring(p,set);if(!q)continue;
   c.textAlign='center';c.font='600 13px "Libre Franklin",sans-serif';
   if(p.near&&q.w>60){const n=proj(p.near[1]);if(n){c.fillStyle=C.name;c.fillText(p.near[0],n[0],n[1])}}
   if(k<1.5&&p.id!==open)continue;
-  c.font='600 15px "Libre Franklin",sans-serif';const m=proj(q.lab),y=q.many||q.w<c.measureText(p.label||p.name).width*1.3?m[1]-q.w*(q.many&&q.w>60?.3:.5)-10:m[1]+5;
+  c.font='600 15px "Libre Franklin",sans-serif';if(crowd&&p.id!==open&&(k<1.8||q.w<c.measureText(p.name).width*1.15))continue;const m=proj(q.lab),tw=c.measureText(p.label||p.name).width/2+4;if(crowd){if(boxes.some(b=>Math.abs(b[0]-m[0])<b[2]+tw&&Math.abs(b[1]-m[1])<20))continue;boxes.push([m[0],m[1],tw])}
+  const y=!crowd&&(q.many||q.w<tw*2.6)?m[1]-q.w*(q.many&&q.w>60?.3:.5)-10:m[1]+5;
   c.lineJoin='round';c.lineWidth=5;c.strokeStyle=C.bg;c.strokeText(p.label||p.name,m[0],y);c.fillStyle=C.ink;c.fillText(p.label||p.name,m[0],y)}
 }
 const stars=Array.from({length:110},(_,i)=>[(i*.61803)%1,(i*.41421*1.7)%1,.4+(i%5)*.18]);
@@ -281,11 +349,12 @@ function backdrop(s){const x=W/2;
  const g=c.createRadialGradient(x-s*.35,cy-s*.4,0,x,cy,s*1.02);g.addColorStop(0,C.sea2);g.addColorStop(.55,C.sea);g.addColorStop(1,C.deep);
  c.fillStyle=k<6?g:C.sea;c.beginPath();c.arc(x,cy,s,0,7);c.fill()}
 // Where a place is and how big: country borders come from the loaded map, other places bring their own shape.
+const by=l=>l.ix||(l.ix=new Map(l.map(o=>[o.name,o])));
 function spot(p,set){if(p.shape)return p.spot||(p.spot={...shapes([{type:'Feature',properties:{},geometry:p.shape}])[0],at:p.at});
- const o=(set||hi).find(o=>o.name===p.country)||hi.find(o=>o.name===p.country);return o&&{...o,at:o.mid}}
+ const o=by(set||hi).get(p.country)||by(hi).get(p.country);return o&&{...o,at:o.mid}}
 // Small places are enlarged to MIN pixels when far out, so they can be seen; from there in, they are true size.
 function ring(p,set){const g=spot(p,set);if(!g||d3.geoDistance(g.at,[-rot[0],-rot[1]])>1.45+Math.min(.1,g.r))return null;
- const w=2*g.r*proj.scale(),geo=g.f.geometry,many=geo.type==='MultiPolygon'&&g.r<.06,lab=g.r<.06?g.at:g.lab,min=many?20:MIN,m=proj(g.at);if(!m)return null;
+ const w=2*g.r*proj.scale(),geo=g.f.geometry,many=geo.type==='MultiPolygon'&&g.r<.06,lab=g.r<.06?g.at:g.lab,min=p.auto?(many?9:5):many?20:MIN,m=proj(g.at);if(!m)return null;
  if(w>=min)return{geo:g.f,w,lab,many,m};
  const e=min/w,pts=(geo.type==='Polygon'?[geo.coordinates]:geo.coordinates).map(q=>q[0].map(v=>{const a=proj(v);return[m[0]+(a[0]-m[0])*e,m[1]+(a[1]-m[1])*e]}));
  return{pts,w:min,lab,many,m}}
@@ -305,10 +374,11 @@ cv.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const n=[e.offset
  trip+=Math.hypot(n[0]-o[0],n[1]-o[1]);rot=[rot[0]+(n[0]-o[0])*f/Math.max(.3,Math.cos(rot[1]/57.3)),Math.max(-88,Math.min(88,rot[1]-(n[1]-o[1])*f))];pts.set(e.pointerId,n);
  if(pts.size===2){const[a,b]=[...pts.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)setK(k*g/gap);gap=g}dirty=true};
 cv.onpointerup=cv.onpointercancel=e=>{if(!pts.delete(e.pointerId))return;gap=0;moving=pts.size?1:0;dirty=true;
- if(e.type==='pointerup'&&!pts.size&&trip<8){let hit=null,d=18;const ll=proj.invert([e.offsetX,e.offsetY]);for(const p of shown()){const q=ring(p);if(!q)continue;const a=Math.hypot(q.m[0]-e.offsetX,q.m[1]-e.offsetY),m=q.geo&&ll&&d3.geoContains(q.geo,ll)?0:q.w<80?Math.max(0,a-q.w/2):99;if(m<d){d=m;hit=p}}if(hit)pick(hit)}};
+ if(e.type==='pointerup'&&!pts.size&&trip<8){let hit=null,d=18;const ll=proj.invert([e.offsetX,e.offsetY]);for(const p of shown()){const q=ring(p);if(!q)continue;const a=Math.hypot(q.m[0]-e.offsetX,q.m[1]-e.offsetY),m=q.geo&&ll&&d3.geoContains(q.geo,ll)?0:q.w<80?Math.max(0,a-q.w/2):99;if(m<d){d=m;hit=p}}if(hit)return pick(hit);const o=ll&&hi.length&&d3.geoDistance(ll,[-rot[0],-rot[1]])<1.55&&Math.hypot(e.offsetX-W/2,e.offsetY-cy)<R*k&&hi.find(o=>o.name&&d3.geoDistance(o.mid,ll)<=o.r&&d3.geoContains(o.f,ll));if(o)clear(o.name)}};
 cv.addEventListener('wheel',e=>{e.preventDefault();stop();setK(k*Math.exp(-e.deltaY*.0016))},{passive:false});
 
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const laws=get('laws.json').then(r=>{addLaws(r);if(topic!=='vote')setTopic(topic)}).catch(()=>{});
 get('countries-mid.json').then(w=>{lo=prep(w);$('msg').hidden=true;$('msg').style.display='none';dirty=true;requestAnimationFrame(tick);return get('countries-50m.json')}).then(w=>{hi=prep(w);for(const o of hi)if(o.name==='Italy')o.f.geometry.coordinates=o.f.geometry.coordinates.map(q=>q.filter(r=>!r.every(v=>Math.abs(v[0]-12.45)<.1&&Math.abs(v[1]-41.9)<.1)));dirty=true;return get('detail.json')})
- .then(l=>{const fine=shapes(l);hi=hi.filter(o=>!fine.some(x=>x.name===o.name)).concat(fine);dirty=true;const p=places.find(p=>'#'+p.id===location.hash);if(p)pick(p)}).catch(()=>{if(!lo.length)$('msg').textContent="The map didn't load. Reload the page to try again."});
+ .then(l=>{const fine=shapes(l);hi=hi.filter(o=>!fine.some(x=>x.name===o.name)).concat(fine);dirty=true;return laws}).then(()=>{const h=start.slice(1),p=places.find(p=>p.id===h);if(p){setTopic(bucket(p).t);pick(p)}else if(TOPICS.some(t=>t.id===h)){setTopic(h);mark(h)}}).catch(()=>{if(!lo.length)$('msg').textContent="The map didn't load. Reload the page to try again."});
 }</script></body></html>
