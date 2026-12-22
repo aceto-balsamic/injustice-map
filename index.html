@@ -249,7 +249,7 @@ function shapes(list){return list.map(f=>{
  return{f,mid,r,name:f.properties.name,lab:d3.geoCentroid(g),w:Math.sqrt(d3.geoArea(g))}})}
 function draw(t){
  const s=R*k,at=[-rot[0],-rot[1]];c.clearRect(0,0,W,H);
- proj.scale(s).translate([W/2,cy]).rotate(rot).clipExtent([[-20,-20],[W+20,H+20]]);
+ proj.precision((moving||spin||fly)&&k<2.5?0:.3).scale(s).translate([W/2,cy]).rotate(rot).clipExtent([[-20,-20],[W+20,H+20]]);
  backdrop(s);
  const set=(moving||spin||fly)&&k<2.5||!hi.length?lo:hi, view=Math.asin(Math.min(1,Math.hypot(W/2,Math.max(cy,H-cy))/s));
  const seen=set.filter(o=>d3.geoDistance(o.mid,at)<view+o.r+.02),land=new Path2D(),pen=d3.geoPath(proj,land),up=Math.min(3.2,1.2+k*.4);seen.forEach(o=>pen(o.f));
@@ -296,7 +296,8 @@ function tick(t){requestAnimationFrame(tick);const dt=Math.min(50,t-last);
   rot=[fly.a[0]+fly.dl*e,fly.a[1]+(fly.b-fly.a[1])*e];k=Math.max(1,Math.exp(Math.log(fly.k0)*(1-e)+Math.log(fly.k1)*e-fly.dip*1.2*Math.sin(Math.PI*n)));if(n===1){k=fly.k1;fly=null}dirty=true}
  else if(spin){rot[0]+=dt*.004;dirty=true}
  {const top=document.querySelector('header').offsetHeight;want=W<800?(H-$('foot').offsetHeight+top)/2:H/2+20;if(!cy||still)cy=want;if(Math.abs(want-cy)>.5){cy+=(want-cy)*Math.min(1,dt*.006);dirty=true}}
- if(!dirty){last=t;return}if((spin||moving||fly)&&t-last>30&&t-last<1500){if(++slow>15&&cap>1.5){cap=cap>2?2:1.5;slow=0;size()}}else slow=Math.max(0,slow-1);last=t;dirty=false;draw(t)}
+ if(!spin&&!moving&&!fly&&cap<3){cap=3;slow=10;size()}
+ if(!dirty){last=t;return}const go3=spin||moving||fly;if(go3&&t-last>34&&t-last<1500){if(++slow>20&&cap>2){cap=2;size()}}else if(go3)slow=Math.max(0,slow-1);last=t;dirty=false;draw(t)}
 
 const stop=()=>{spin=false;fly=null}, setK=z=>{k=Math.max(1,Math.min(MAX,z));dirty=true}, pts=new Map();let gap=0,trip=0;
 cv.onpointerdown=e=>{stop();cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.offsetX,e.offsetY]);moving=1;if(pts.size===1)trip=0;gap=0};
