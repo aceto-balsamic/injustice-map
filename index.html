@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Libre+Franklin:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#15181d;--soft:#4c5563;--card:#fff;--sea:#bcd3e0;--land:#f7f5ef;--line:#98a5ae;--name:#46525c;--hot:#d9102a;--barred:#d9102a;--blocked:#f07800;--less:#f2c200;--nobody:#7a55c7;--edge:#2b1a1a;--link:#a50c20;--shade:.26}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d11;--ink:#fff;--soft:#b9c1cd;--card:#1b2029;--sea:#1c2836;--land:#5b6675;--line:#2b3542;--name:#eef1f5;--hot:#ff2f45;--barred:#ff2f45;--blocked:#ff8f1f;--less:#ffd633;--nobody:#a98bf0;--edge:#fff;--link:#ff9aa5;--shade:.6}
+:root{color-scheme:light;--bg:#fff;--ink:#15181d;--soft:#4c5563;--card:#fff;--sea:#a9cbdd;--sea2:#d3e6ef;--deep:#7fa9c0;--glow:120,170,200;--lift:rgba(38,70,92,.30);--back:#e9f0f4;--land:#f7f5ef;--line:#98a5ae;--name:#46525c;--hot:#d9102a;--barred:#d9102a;--blocked:#f07800;--less:#f2c200;--nobody:#7a55c7;--edge:#2b1a1a;--link:#a50c20;--shade:.3}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0d11;--ink:#fff;--soft:#b9c1cd;--card:#1b2029;--sea:#1b2c40;--sea2:#2c4766;--deep:#0d1624;--glow:105,160,225;--lift:rgba(0,0,0,.55);--back:#151c28;--land:#5b6675;--line:#2b3542;--name:#eef1f5;--hot:#ff2f45;--barred:#ff2f45;--blocked:#ff8f1f;--less:#ffd633;--nobody:#a98bf0;--edge:#fff;--link:#ff9aa5;--shade:.6}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow:hidden;position:relative}
+body{margin:0;background:radial-gradient(circle at 50% 52%,var(--back),var(--bg) 72%);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow:hidden;position:relative}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas:active{cursor:grabbing}
 header{z-index:2;position:absolute;inset:0 0 auto;padding:20px 68px 14px;text-align:center;pointer-events:none;background:linear-gradient(var(--bg) 55%,transparent)}
@@ -19,8 +19,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #foot{position:absolute;inset:auto 0 0;padding:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;pointer-events:none}
 #foot>*{pointer-events:none}#filter,#card,.round{pointer-events:auto}
 #side{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex:none}
-.round{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);flex:none}
-#filter{width:auto;max-width:210px;font-size:15px;background:var(--card);border-radius:16px;box-shadow:0 4px 20px rgb(0 0 0/.2);overflow:hidden}
+.round{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);flex:none;box-shadow:0 2px 4px rgb(0 0 0/.16),0 8px 20px rgb(20 40 60/.2)}
+#filter{width:auto;max-width:210px;font-size:15px;background:var(--card);border-radius:16px;box-shadow:0 1px 2px rgb(0 0 0/.12),0 8px 24px rgb(20 40 60/.16);overflow:hidden}
 #fold{width:100%;min-height:40px;padding:0 14px;background:none;display:flex;align-items:center;justify-content:space-between;font-weight:600}
 #dots{display:none;gap:5px;margin:0 10px 0 auto}#dots i{width:14px;height:14px;border-radius:4px;border:2px solid var(--c)}#dots i.on{background:var(--c)}#dots i{flex:none}#fold[aria-expanded=false] #dots{display:flex;margin:0}#fold[aria-expanded=false]{min-height:48px}#fold[aria-expanded=false] span:first-child{display:none}#fold[aria-expanded=false]{gap:14px}#filter:has(#fold[aria-expanded=false]){width:auto}#fold svg{transition:transform .2s}#fold[aria-expanded=false] svg{transform:rotate(180deg)}
 #rows{padding:0 6px 8px}#rows[hidden]{display:none}
@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 #rows input:checked::after{content:"";width:5px;height:9px;margin-top:-2px;border:solid var(--k);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 
 #card .tag{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--c);color:var(--k);margin:8px 0 0}
-#card{width:100%;max-height:58vh;overflow-y:auto;background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:0 6px 28px rgb(0 0 0/.28);position:relative}
+#card{width:100%;max-height:58vh;overflow-y:auto;background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px rgb(0 0 0/.14),0 14px 40px rgb(20 40 60/.26);position:relative}
 #card[hidden]{display:none}
 #card h2{font:400 34px/1.05 "League Gothic",Impact,sans-serif;margin:0;padding-right:44px}
 #card small{font-size:14px;color:var(--soft)}
@@ -192,7 +192,7 @@ const proj=d3.geoOrthographic().clipAngle(90).precision(.4), path=d3.geoPath(pro
 const root=document.documentElement, sun='<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="4"/><path d="M11 1v3M11 18v3M1 11h3M18 11h3M4 4l2 2M16 16l2 2M4 18l2-2M16 6l2-2"/></svg>', moon='<svg width="22" height="22" fill="currentColor"><path d="M19 13.5A8.5 8.5 0 0 1 8.500 3 8.500 8.500 0 1 0 19 13.500z"/></svg>';
 let theme=root.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 try{theme=localStorage.getItem('theme')||theme}catch{}
-function paint(){root.dataset.theme=theme;const g=getComputedStyle(root);for(const n of ['bg','ink','sea','land','line','name','edge','shade','barred','blocked','less','nobody'])C[n]=g.getPropertyValue('--'+n).trim();
+function paint(){root.dataset.theme=theme;const g=getComputedStyle(root);for(const n of ['bg','ink','sea','land','line','name','edge','shade','sea2','deep','glow','lift','barred','blocked','less','nobody'])C[n]=g.getPropertyValue('--'+n).trim();
  $('mode').innerHTML=theme==='dark'?sun:moon;$('mode').setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode');dirty=true}
 $('mode').onclick=()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem('theme',theme)}catch{}paint()};
 paint();
@@ -250,17 +250,19 @@ function shapes(list){return list.map(f=>{
 function draw(t){
  const s=R*k,at=[-rot[0],-rot[1]];c.clearRect(0,0,W,H);
  proj.scale(s).translate([W/2,cy]).rotate(rot).clipExtent([[-20,-20],[W+20,H+20]]);
- c.fillStyle=C.sea;if(k>50)c.fillRect(0,0,W,H);else{c.beginPath();c.arc(W/2,cy,s,0,7);c.fill()}
+ backdrop(s);
  const set=(moving||spin||fly)&&k<2.5||!hi.length?lo:hi, view=Math.asin(Math.min(1,Math.hypot(W/2,Math.max(cy,H-cy))/s));
- c.beginPath();const seen=set.filter(o=>d3.geoDistance(o.mid,at)<view+o.r+.02);seen.forEach(o=>path(o.f));
- c.fillStyle=C.land;c.fill();c.strokeStyle=C.line;c.lineWidth=.7;c.stroke();
+ const seen=set.filter(o=>d3.geoDistance(o.mid,at)<view+o.r+.02),land=new Path2D(),pen=d3.geoPath(proj,land),up=Math.min(3.2,1.2+k*.4);seen.forEach(o=>pen(o.f));
+ c.save();c.translate(up*.7,up);c.fillStyle=C.lift;c.fill(land);c.restore();
+ c.fillStyle=C.land;c.fill(land);c.strokeStyle=C.line;c.lineWidth=.6;c.stroke(land);
  // light from the upper left, fading out as you zoom in
- if(k<6){const g=c.createRadialGradient(W/2-s*.4,cy-s*.45,0,W/2-s*.15,cy-s*.15,s*1.25);g.addColorStop(0,'rgba(255,255,255,.16)');g.addColorStop(.45,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${C.shade})`);c.globalAlpha=Math.min(1,(6-k)/3);c.beginPath();c.arc(W/2,cy,s,0,7);c.fillStyle=g;c.fill();c.globalAlpha=1}
+ if(k<6){const g=c.createRadialGradient(W/2-s*.38,cy-s*.42,0,W/2-s*.2,cy-s*.22,s*1.28);g.addColorStop(0,'rgba(255,255,255,.26)');g.addColorStop(.35,'rgba(255,255,255,.07)');g.addColorStop(.6,'rgba(0,0,0,0)');g.addColorStop(.85,`rgba(6,20,36,${C.shade*.45})`);g.addColorStop(1,`rgba(6,20,36,${C.shade*1.25})`);c.globalAlpha=Math.min(1,(6-k)/3);c.beginPath();c.arc(W/2,cy,s,0,7);c.fillStyle=g;c.fill();c.globalAlpha=1}
  if(k>1.8){c.font='600 13px "Libre Franklin",sans-serif';c.textAlign='center';c.fillStyle=C.name;
   for(const o of seen)if(!shown().some(p=>p.country===o.name)&&d3.geoDistance(o.lab,at)<1.3&&o.w*s>c.measureText(o.name).width*1.1){const q=proj(o.lab);if(q)c.fillText(o.name,q[0],q[1])}}
  for(const p of shown()){const q=ring(p,set);if(!q)continue;
   c.beginPath();if(q.pts)for(const l of q.pts){l.forEach((a,i)=>i?c.lineTo(a[0],a[1]):c.moveTo(a[0],a[1]));c.closePath()}else path(q.geo);
-  c.lineJoin='round';c.lineWidth=q.w>60?2.5:1.5;c.strokeStyle=q.pts&&q.many?C[p.b]:C.edge;c.stroke();c.fillStyle=C[p.b];c.fill()}
+  c.save();c.shadowColor='rgba(0,0,0,.45)';c.shadowBlur=q.w>60?14:6;c.shadowOffsetY=q.w>60?4:2;c.fillStyle=C[p.b];c.fill();c.restore();
+  c.lineJoin='round';c.lineWidth=q.w>60?2:1.2;c.strokeStyle=q.pts&&q.many?C[p.b]:C.edge;c.stroke();c.fillStyle=C[p.b];c.fill()}
  for(const p of shown()){const q=ring(p,set);if(!q)continue;
   c.textAlign='center';c.font='600 13px "Libre Franklin",sans-serif';
   if(p.near&&q.w>60){const n=proj(p.near[1]);if(n){c.fillStyle=C.name;c.fillText(p.near[0],n[0],n[1])}}
@@ -268,6 +270,16 @@ function draw(t){
   c.font='600 15px "Libre Franklin",sans-serif';const m=proj(q.lab),y=q.many||q.w<c.measureText(p.label||p.name).width*1.3?m[1]-q.w*(q.many&&q.w>60?.3:.5)-10:m[1]+5;
   c.lineJoin='round';c.lineWidth=5;c.strokeStyle=C.bg;c.strokeText(p.label||p.name,m[0],y);c.fillStyle=C.ink;c.fillText(p.label||p.name,m[0],y)}
 }
+const stars=Array.from({length:110},(_,i)=>[(i*.61803)%1,(i*.41421*1.7)%1,.4+(i%5)*.18]);
+function backdrop(s){const x=W/2;
+ if(k>50){c.fillStyle=C.sea;return c.fillRect(0,0,W,H)}
+ const fade=Math.max(0,Math.min(1,(3-k)/1.5));
+ if(fade&&theme==='dark'){c.fillStyle='#fff';for(const[a,b,r]of stars){c.globalAlpha=fade*r*.5;c.fillRect(a*W,b*H,r*1.6,r*1.6)}c.globalAlpha=1}
+ if(fade&&theme==='light'){c.save();c.globalAlpha=fade;c.translate(x+s*.05,cy+s*1.045);c.scale(1,.11);const g=c.createRadialGradient(0,0,0,0,0,s*.8);g.addColorStop(0,'rgba(30,60,85,.34)');g.addColorStop(.6,'rgba(30,60,85,.12)');g.addColorStop(1,'rgba(30,60,85,0)');c.fillStyle=g;c.fillRect(-s,-s,2*s,2*s);c.restore()}
+ const h=c.createRadialGradient(x,cy,s*.97,x,cy,s*1.09);h.addColorStop(0,`rgba(${C.glow},.55)`);h.addColorStop(.35,`rgba(${C.glow},.2)`);h.addColorStop(1,`rgba(${C.glow},0)`);
+ c.fillStyle=h;c.beginPath();c.arc(x,cy,s*1.09,0,7);c.fill();
+ const g=c.createRadialGradient(x-s*.35,cy-s*.4,0,x,cy,s*1.02);g.addColorStop(0,C.sea2);g.addColorStop(.55,C.sea);g.addColorStop(1,C.deep);
+ c.fillStyle=k<6?g:C.sea;c.beginPath();c.arc(x,cy,s,0,7);c.fill()}
 // Where a place is and how big: country borders come from the loaded map, other places bring their own shape.
 function spot(p,set){if(p.shape)return p.spot||(p.spot={...shapes([{type:'Feature',properties:{},geometry:p.shape}])[0],at:p.at});
  const o=(set||hi).find(o=>o.name===p.country)||hi.find(o=>o.name===p.country);return o&&{...o,at:o.mid}}
